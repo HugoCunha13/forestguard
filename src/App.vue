@@ -1,10 +1,27 @@
-<script setup>
+<script>
+import HomeView from './views/HomeView.vue'
+
+export default {
+  components: {
+    HomeView
+  }
+}
 </script>
 
 <template>
-  <h1>ForestGuard</h1>
-  <p>Simulador de gestão florestal</p>
+  <HomeView />
 </template>
 
-<style scoped>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #10211b;
+  color: #f5f0e2;
+  font-family: Arial, sans-serif;
+}
 </style>
