@@ -1,14 +1,35 @@
 <template>
   <header>
     <div class="logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#ff8c4c" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" />
+        <path d="M22 10 L18 18 L10 22 L14 14 Z" />
+      </svg>
       <h2>Forest<span>Guard</span></h2>
       <p>SIMULADOR FLORESTAL</p>
     </div>
+    <button v-if="noGuia" class="voltar" @click="$emit('voltar')"><span aria-hidden="true">←</span>
+      Voltar ao início
+    </button>
 
-    <button disabled>Login</button>
+    <button v-else disabled>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff8c4c" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 7 0 0 1 16 0" />
+        </svg>
+        Entrar
+    </button>
   </header>
 </template>
+<script>
+    export default {
+        props: {
+            noGuia: Boolean
+        },
 
+        emits: ['voltar']
+    }
+</script>
 <style scoped>
 header {
   display: flex;
@@ -21,7 +42,7 @@ header {
 .logo {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 12px;
 }
 
 h2 {
@@ -40,10 +61,42 @@ p {
 }
 
 button {
-  background: none;
+  background-color: #192e27;
+  color: #f5f0e2;
+  border: 1px solid #52645c;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 15px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.voltar {
+  background-color: transparent;
   border: none;
-  color: #a5b3aa;
-  font-size: 14px;
+  color: #c3d2c9;
+  font-weight: normal;
+  padding: 10px 0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.voltar:hover {
+  color: #ff8c4c;
+}
+@media (min-width: 1001px) {
+  header {
+    padding: 12px 3.5vw;
+  }
+}
+
+button:disabled {
+  padding: 8px 0;
+  background: transparent;
+  border: none;
+  color: #e2e8de;
+  font-weight: normal;
 }
 @media (max-width: 600px) {
   header {
@@ -56,6 +109,19 @@ button {
 
   .logo p {
     display: none;
+  }
+}
+@media (max-width: 400px) {
+  .logo {
+    gap: 6px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  button {
+    padding: 10px;
   }
 }
 </style>
