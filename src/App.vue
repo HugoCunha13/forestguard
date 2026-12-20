@@ -24,4 +24,11 @@ body {
   color: #f5f0e2;
   font-family: Arial, sans-serif;
 }
+@media (min-width: 1001px) {
+  #app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+}
 </style>
