@@ -1,15 +1,11 @@
 <script>
-import HomeView from './views/HomeView.vue'
-
 export default {
-  components: {
-    HomeView
-  }
+  name: 'App'
 }
 </script>
 
 <template>
-  <HomeView />
+  <RouterView />
 </template>
 
 <style>
@@ -31,4 +27,4 @@ body {
     min-height: 100vh;
   }
 }
-</style>
+</style>
