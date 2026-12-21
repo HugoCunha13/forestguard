@@ -12,7 +12,12 @@
       Voltar ao início
     </button>
 
-    <button v-else disabled>
+    <div v-else-if="utilizadoresStore.sessaoIniciada" class="sessao">
+      <span>{{ utilizadoresStore.utilizadorAtivo.nomeUtilizador }}</span>
+      <button class="entrar" @click="terminarSessao">Terminar sessão</button>
+    </div>
+
+    <button v-else class="entrar" @click="$router.push({ name: 'login' })">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff8c4c" stroke-width="1.8" aria-hidden="true">
             <circle cx="12" cy="8" r="4" />
             <path d="M4 21a8 7 0 0 1 16 0" />
@@ -22,12 +27,27 @@
   </header>
 </template>
 <script>
+    import { useUtilizadoresStore } from '../stores/utilizadores'
+
     export default {
         props: {
             noGuia: Boolean
         },
 
-        emits: ['voltar']
+        emits: ['voltar'],
+
+        data() {
+            return {
+                utilizadoresStore: useUtilizadoresStore()
+            }
+        },
+
+        methods: {
+            terminarSessao() {
+                this.utilizadoresStore.terminarSessao()
+                this.$router.push({ name: 'home' })
+            }
+        }
     }
 </script>
 <style scoped>
@@ -91,12 +111,24 @@ button {
   }
 }
 
-button:disabled {
+.entrar {
   padding: 8px 0;
   background: transparent;
   border: none;
   color: #e2e8de;
   font-weight: normal;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.entrar:hover {
+  color: #ff8c4c;
+}
+
+.sessao {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 @media (max-width: 600px) {
   header {

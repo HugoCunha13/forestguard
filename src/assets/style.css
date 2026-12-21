@@ -1,0 +1,79 @@
+.formulario {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 5vw;
+}
+
+.formulario form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 380px;
+  padding: 32px;
+  background-color: #152923;
+  border: 1px solid #34463e;
+  border-radius: 8px;
+}
+
+.formulario h1 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.formulario label {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #a5b3aa;
+}
+
+.formulario input {
+  padding: 12px;
+  background-color: #10211b;
+  color: #f5f0e2;
+  border: 1px solid #52645c;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.formulario input:focus {
+  outline: none;
+  border-color: #ff8c4c;
+}
+
+.formulario button {
+  margin-top: 10px;
+  padding: 14px;
+  background-color: #ff8c4c;
+  color: #10211b;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.formulario button:hover {
+  background-color: #ffa46d;
+}
+
+.formulario .erro {
+  color: #ff6b6b;
+  font-size: 14px;
+}
+
+.formulario .alternar {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #c3d2c9;
+  text-align: center;
+}
+
+.formulario .alternar a {
+  color: #ff8c4c;
+}
