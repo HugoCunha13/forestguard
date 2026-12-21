@@ -1,9 +1,9 @@
 {
-  "users": [
+  "utilizadores": [
     {
       "id": "1",
-      "username": "teste",
-      "password": "teste"
+      "nomeUtilizador": "hugo",
+      "palavraPasse": "hugo"
     }
   ]
 }
