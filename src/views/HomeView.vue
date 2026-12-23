@@ -18,7 +18,7 @@
       </template>
 
       <div class="botoes">
-        <button class="comecar">
+        <button class="comecar" @click="$router.push({ name: 'jogo' })">
             Começar jogo
         </button>
 

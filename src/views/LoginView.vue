@@ -17,7 +17,7 @@
 
       <p class="alternar">
         Ainda não tens conta?
-        <RouterLink :to="{ name: 'registo' }">Criar conta</RouterLink>
+        <RouterLink :to="{ name: 'registo', params: $route.params }">Criar conta</RouterLink>
       </p>
     </form>
   </main>
@@ -52,7 +52,11 @@ export default {
       }
       try {
         await this.utilizadoresStore.entrar(this.nomeUtilizador, this.palavraPasse)
-        this.$router.push({ name: 'home' })
+        if (this.$route.params.destino === 'jogo') {
+          this.$router.replace({ name: 'jogo' })
+        } else {
+          this.$router.replace({ name: 'home' })
+        }
       } catch (e) {
         this.erro = e.message
       }

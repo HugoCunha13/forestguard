@@ -20,7 +20,7 @@
 
       <p class="alternar">
         Já tens conta?
-        <RouterLink :to="{ name: 'login' }">Entrar</RouterLink>
+        <RouterLink :to="{ name: 'login', params: $route.params }">Entrar</RouterLink>
       </p>
     </form>
   </main>
@@ -64,7 +64,11 @@ export default {
       }
       try {
         await this.utilizadoresStore.registar(this.nomeUtilizador, this.palavraPasse)
-        this.$router.push({ name: 'home' })
+        if (this.$route.params.destino === 'jogo') {
+          this.$router.replace({ name: 'jogo' })
+        } else {
+          this.$router.replace({ name: 'home' })
+        }
       } catch (e) {
         this.erro = e.message
       }

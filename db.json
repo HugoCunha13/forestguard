@@ -4,6 +4,12 @@
       "id": "1",
       "nomeUtilizador": "hugo",
       "palavraPasse": "hugo"
+    },
+    {
+      "nomeUtilizador": "cesar",
+      "palavraPasse": "cesar1",
+      "id": "n9D8gRWUfGU"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
