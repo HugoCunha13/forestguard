@@ -1,0 +1,454 @@
+.jogo {
+  --barra: clamp(64px, 9.5vh, 96px);
+  --painel: clamp(150px, 23vh, 220px);
+  --altura: max(360px, calc(100vh - var(--barra) - var(--painel)));
+  --personagem: min(46vw, calc(var(--altura) * 0.94));
+  --margem: 2.8vw;
+  background: #10251e;
+  color: #fff5df;
+}
+
+.barra, .marca, .indicador, .opcoes button, .confirmar {
+  display: flex;
+  align-items: center;
+}
+
+.barra {
+  min-height: var(--barra);
+  padding: 0 var(--margem);
+  justify-content: space-between;
+  border-bottom: 1px solid #637765;
+}
+
+.marca {
+  color: inherit;
+  text-decoration: none;
+  font: clamp(22px, 2.3vw, 42px) Georgia, serif;
+  letter-spacing: -0.04em;
+}
+
+.marca svg {
+  width: 1em;
+  margin-right: 0.7vw;
+}
+
+.marca span, .calendario small span {
+  color: #ff914c;
+}
+
+.indicador {
+  padding-left: 2vw;
+  border-left: 1px solid #465d50;
+  font: bold clamp(15px, 1.42vw, 26px) Georgia, serif;
+  white-space: nowrap;
+}
+
+.indicador img, .nivel b {
+  margin-right: 0.65vw;
+}
+
+.indicador img {
+  width: clamp(20px, 2vw, 36px);
+  height: auto;
+}
+
+.indicador small {
+  display: block;
+  font: 600 clamp(12px, 1.02vw, 18px) Arial, sans-serif;
+  color: #d3ddce;
+  margin-bottom: 4px;
+}
+
+.nivel b {
+  color: #ffcf5c;
+  font-size: 1.5em;
+}
+
+/* A personagem e o balão acompanham a altura da paisagem. */
+.paisagem {
+  position: relative;
+  height: var(--altura);
+  overflow: hidden;
+  background: #52633c;
+}
+
+.fundo, .paisagem::after, .balao img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fundo {
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.paisagem::after {
+  content: "";
+  background: linear-gradient(145deg, #082117db, transparent 37%);
+  pointer-events: none;
+}
+
+.calendario {
+  position: absolute;
+  z-index: 1;
+  top: 5%;
+  left: var(--margem);
+  text-shadow: 0 2px 6px #0e2019;
+}
+
+.calendario small, .resultado small {
+  font: bold clamp(11px, 1.02vw, 18px) monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.calendario h1 {
+  font: bold clamp(38px, 4.1vw, 76px) Georgia, serif;
+  margin: 0.07em 0 0.22em;
+}
+
+.progresso {
+  display: flex;
+}
+
+.progresso span {
+  width: clamp(10px, 1.35vw, 27px);
+  height: 4px;
+  margin-right: 4px;
+  background: #fff6ddbb;
+}
+
+.progresso .ativo {
+  background: #ff8c4c;
+}
+
+.tecnico {
+  position: absolute;
+  height: var(--personagem);
+  bottom: -2px;
+  right: 1.5vw;
+  filter: drop-shadow(3px 4px 2px #14211466);
+}
+
+.balao {
+  position: absolute;
+  z-index: 1;
+  width: 48vw;
+  right: calc(1.5vw + var(--personagem) * 0.59);
+  top: calc(100% - var(--personagem) * 0.72);
+  transform: translateY(-42%);
+  padding: 2.35em 9.5vw 1.8em 1.9em;
+  font-size: clamp(14px, 1.2vw, 22px);
+  color: #112e24;
+  filter: drop-shadow(0 5px 6px #0e221a55);
+}
+
+.balao img {
+  z-index: -1;
+}
+
+.balao strong {
+  position: absolute;
+  left: 1.6em;
+  top: -0.73em;
+  padding: 0.52em 0.9em;
+  background: #153c2e;
+  color: #fff6df;
+  border-radius: 4px;
+  box-shadow: 0 3px #0d251e;
+}
+
+.balao strong svg {
+  width: 1em;
+  margin-right: 0.3em;
+  vertical-align: middle;
+}
+
+.balao h2, .resultado h2 {
+  font: bold 1.55em/1.2 Georgia, serif;
+  letter-spacing: -0.025em;
+}
+
+/* A decisão só é aplicada ao confirmar. */
+.decisao {
+  display: grid;
+  grid-template-columns: 1fr 21%;
+  align-items: stretch;
+  min-height: var(--painel);
+  padding: clamp(15px, 2.7vh, 30px) var(--margem);
+  gap: 2vw;
+  border-top: 2px solid #5b7361;
+  font-size: clamp(14px, 1.25vw, 23px);
+}
+
+.opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(9px, 1.5vh, 16px) 1vw;
+  padding-right: 2vw;
+  border-right: 1px solid #657363;
+}
+
+.jogo button {
+  font: bold 1em Arial, sans-serif;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 7px;
+}
+
+.opcoes button {
+  padding: 0.48em 0.85em;
+  background: #fff2d6;
+  color: #16392d;
+  text-align: left;
+}
+
+.opcoes b {
+  margin-right: 0.75em;
+  padding: 0.34em 0.58em;
+  background: #193e31;
+  color: #fff4da;
+  font-family: monospace;
+  border-radius: 4px;
+}
+
+.opcoes span {
+  margin-left: auto;
+  padding-left: 0.6em;
+  white-space: nowrap;
+}
+
+.opcoes button[aria-pressed="false"]:hover:enabled {
+  background: #ffdcad;
+}
+
+.opcoes button[aria-pressed="true"] {
+  background: #1b4537;
+  border-color: #fff2d6;
+  color: #fff2d6;
+}
+
+.opcoes button[aria-pressed="true"] b {
+  background: #ff914c;
+  color: #132d22;
+}
+
+.jogo .confirmar {
+  justify-content: center;
+  align-self: stretch;
+  padding: 0.6em 1em;
+  background: #ff8c4c;
+  color: #10241d;
+  font: bold 1.24em Georgia, serif;
+}
+
+.confirmar:hover:enabled {
+  background: #ffab73;
+}
+
+.confirmar svg {
+  width: 1.42em;
+  flex-shrink: 0;
+  margin-left: 0.65em;
+}
+
+.jogo button:disabled {
+  opacity: 0.78;
+  cursor: not-allowed;
+}
+
+.jogo button:focus-visible {
+  outline: 3px solid #ffce75;
+  outline-offset: 3px;
+}
+
+.decisao.concluida {
+  grid-template-columns: 21% 1fr;
+}
+
+.resultado {
+  align-self: center;
+}
+
+.resultado small {
+  color: #ff9a5d;
+}
+
+.resultado h2 {
+  margin: 0.24em 0;
+}
+
+@media (max-width: 1050px) {
+  .indicador {
+    padding-left: 1.2vw;
+  }
+
+  .opcoes b {
+    margin-right: 0.5em;
+  }
+
+  .opcoes button {
+    padding: 0.45em 0.55em;
+  }
+}
+
+@media (max-width: 900px) {
+  .jogo {
+    --altura: clamp(305px, calc(100vh - 340px), 810px);
+    --personagem: min(58vw, calc(var(--altura) * 0.87));
+    --margem: 4vw;
+    min-height: 100vh;
+  }
+
+  .barra {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 13px 4px;
+    padding: 12px var(--margem);
+  }
+
+  .marca {
+    grid-column: 1 / 4;
+  }
+
+  .marca svg {
+    margin-right: 8px;
+  }
+
+  .indicador {
+    border: 0;
+    padding: 0;
+  }
+
+  .nivel {
+    grid-row: 1;
+    grid-column: 4;
+    justify-self: end;
+  }
+
+  .balao {
+    width: 59vw;
+    left: 2vw;
+    top: max(186px, calc(100% - var(--personagem) * 0.71));
+    padding: 2em 11.5vw 1.5em 1.4em;
+  }
+
+  .balao h2 {
+    font-size: 1.38em;
+  }
+
+  .tecnico {
+    right: -3vw;
+  }
+
+  .decisao, .decisao.concluida {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px var(--margem);
+  }
+
+  .opcoes {
+    border-right: 0;
+    padding: 0;
+    gap: 10px;
+  }
+
+  .jogo button {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .jogo {
+    --altura: clamp(275px, calc(100vh - 435px), 550px);
+    --personagem: min(70vw, calc(var(--altura) * 0.85));
+  }
+
+  .indicador {
+    font-size: clamp(12px, 3.2vw, 16px);
+  }
+
+  .indicador img {
+    margin-right: 4px;
+    width: 15px;
+  }
+
+  .indicador small {
+    font-size: clamp(10px, 2.5vw, 13px);
+  }
+
+  .nivel small {
+    display: none;
+  }
+
+  .calendario h1 {
+    font-size: 32px;
+  }
+
+  .balao {
+    width: 66vw;
+    left: 1vw;
+    top: max(172px, calc(100% - var(--personagem) * 0.65));
+    padding: 24px 12.5vw 19px 4vw;
+    font-size: 12px;
+  }
+
+  .balao strong {
+    left: 4vw;
+  }
+
+  .balao h2 {
+    font-size: clamp(15px, 3.85vw, 19px);
+  }
+
+  .tecnico {
+    right: clamp(-8vw, calc(34vw - var(--personagem) * 0.6), 0px);
+  }
+
+  .opcoes {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .opcoes button {
+    padding: 0.58em 0.8em;
+  }
+}
+
+@media (max-width: 380px) {
+  .jogo {
+    --margem: 3vw;
+    --altura: clamp(274px, calc(100vh - 412px), 440px);
+  }
+
+  .barra {
+    padding: 9px var(--margem);
+    gap: 9px 2px;
+  }
+
+  .indicador img {
+    width: 13px;
+    margin-right: 2px;
+  }
+
+  .calendario h1 {
+    font-size: 27px;
+  }
+
+  .decisao, .decisao.concluida {
+    padding: 12px var(--margem);
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .opcoes button {
+    padding: 0.46em 0.65em;
+  }
+}
+
+.resultado:only-child {
+  grid-column: 1 / -1;
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "storyletId": "S01",
+    "title": "Gestão inicial da floresta",
+    "character": "Técnico ambiental",
+    "conditions": {
+      "currentMonth": 1,
+      "currentCycle": 1
+    },
+    "text": "É outubro. Onde pretendes investir para preparar a floresta?",
+    "choices": [
+      {
+        "id": "choice_A",
+        "label": "Limpar terrenos",
+        "effects": {
+          "budget": -350,
+          "fireRisk": -20
+        },
+        "nextNode": "S02",
+        "background": "/fundos/outono/limpo.webp",
+        "feedback": "Limpámos o mato. O risco de incêndio desceu 20 pontos."
+      },
+      {
+        "id": "choice_B",
+        "label": "Plantar espécies autóctones",
+        "effects": {
+          "budget": -400
+        },
+        "delayedEffects": {
+          "ecoResilience": 20
+        },
+        "nextNode": "S02",
+        "background": "/fundos/outono/mato-plantacao.webp",
+        "feedback": "As árvores precisam de tempo. Em setembro, a resiliência aumenta 20 pontos."
+      },
+      {
+        "id": "choice_C",
+        "label": "Reforçar os meios de emergência",
+        "effects": {
+          "budget": -300,
+          "emergencyResources": 30
+        },
+        "nextNode": "S03",
+        "background": "/fundos/outono/mato-emergencia.webp",
+        "feedback": "Reforçámos os meios de emergência. Ganhámos 30 pontos para responder ao incêndio."
+      },
+      {
+        "id": "choice_D",
+        "label": "Adiar investimento",
+        "effects": {},
+        "nextNode": "S02",
+        "background": "/fundos/outono/mato.webp",
+        "feedback": "Mantivemos o orçamento para os próximos meses. O risco de incêndio ficou igual."
+      }
+    ],
+    "questions": [],
+    "background": "/fundos/outono/mato.webp"
+  }
+]
