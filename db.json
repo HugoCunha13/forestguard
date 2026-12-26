@@ -11,5 +11,74 @@
       "id": "n9D8gRWUfGU"
     }
   ],
-  "$schema": "./node_modules/json-server/schema.json"
+  "acoes": [
+    {
+      "id": "limpar",
+      "nome": "Limpar terrenos",
+      "custo": 350,
+      "risco": -20,
+      "terreno": "limpo",
+      "mensagem": "Limpámos o mato."
+    },
+    {
+      "id": "plantar",
+      "nome": "Plantar espécies autóctones",
+      "custo": 400,
+      "resilienciaEmSetembro": 20,
+      "mensagem": "As árvores precisam de tempo."
+    },
+    {
+      "id": "reforcar",
+      "nome": "Reforçar os meios de emergência",
+      "custo": 300,
+      "emergencia": 30,
+      "mensagem": "Reforçámos os meios de emergência."
+    },
+    {
+      "id": "adiar",
+      "nome": "Adiar investimento",
+      "custo": 0,
+      "mensagem": "Mantivemos o orçamento para os próximos meses."
+    }
+  ],
+  "decisoes": [
+    {
+      "id": "S01",
+      "titulo": "Gestão inicial da floresta",
+      "personagem": "Técnico ambiental",
+      "mes": 1,
+      "ciclo": 1,
+      "estacao": "outono",
+      "pergunta": "É outubro. Onde pretendes investir para preparar a floresta?",
+      "opcoes": [
+        { "acaoId": "limpar", "proximaDecisaoId": "S02" },
+        { "acaoId": "plantar", "proximaDecisaoId": "S02" },
+        { "acaoId": "reforcar", "proximaDecisaoId": "S03" },
+        { "acaoId": "adiar", "proximaDecisaoId": "S02" }
+      ],
+      "perguntas": []
+    },
+    {
+      "id": "S02",
+      "titulo": "",
+      "personagem": "",
+      "mes": 2,
+      "ciclo": 1,
+      "estacao": "outono",
+      "pergunta": "",
+      "opcoes": [],
+      "perguntas": []
+    },
+    {
+      "id": "S03",
+      "titulo": "",
+      "personagem": "",
+      "mes": 2,
+      "ciclo": 1,
+      "estacao": "outono",
+      "pergunta": "",
+      "opcoes": [],
+      "perguntas": []
+    }
+  ]
 }
