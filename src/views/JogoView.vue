@@ -1,5 +1,6 @@
 <template>
-  <div class="jogo" :key="jogo.mesAtual" :class="{
+  <IntroducaoJogo v-if="mostrarIntroducao" @comecar="carregarJogo" />
+  <div v-else class="jogo" :key="jogo.mesAtual" :class="{
     resumo: confirmada || entrada,
     'tres-opcoes': jogo.opcoes.length === 3 && !confirmada,
     'duas-opcoes': jogo.opcoes.length === 2 && !confirmada
@@ -136,22 +137,22 @@
 
 <script>
 import { useJogoStore } from '../stores/jogo'
+import IntroducaoJogo from '../components/IntroducaoJogo.vue'
 
 export default {
   name: 'JogoView',
+  components: { IntroducaoJogo },
 
   data() {
+    const jogo = useJogoStore()
     return {
-      jogo: useJogoStore(),
+      jogo,
+      mostrarIntroducao: !jogo.decisaoAtual,
       escolha: null,
       mostrarResultado: true,
       letras: ['A', 'B', 'C', 'D'],
       erro: ''
     }
-  },
-
-  created() {
-    this.carregarJogo()
   },
 
   computed: {
@@ -201,6 +202,7 @@ export default {
 
   methods: {
     async carregarJogo() {
+      this.mostrarIntroducao = false
       this.erro = ''
       try {
         await this.jogo.carregarDecisoes()
@@ -227,4 +229,4 @@ export default {
 }
 </script>
 
-<style scoped src="../assets/jogo.css"></style>
+<style src="../assets/jogo.css"></style>
