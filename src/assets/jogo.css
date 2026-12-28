@@ -1,3 +1,4 @@
+/* Jogo */
 .jogo {
   display: grid;
   grid-template-rows: max-content 1fr;
@@ -12,76 +13,76 @@
   color: #fff5df;
 }
 
-.barra, .marca, .indicador, .opcoes button, .confirmar {
+.jogo .barra, .jogo .marca, .jogo .indicador, .jogo .opcoes button, .jogo .confirmar {
   display: flex;
   align-items: center;
 }
 
-.barra, .decisao {
+.jogo .barra, .jogo .decisao {
   position: relative;
   z-index: 1;
   background: #10251e;
 }
 
-.barra {
+.jogo .barra {
   min-height: var(--barra);
   padding: 0 var(--margem);
   justify-content: space-between;
   border-bottom: 1px solid #637765;
 }
 
-.marca {
+.jogo .marca {
   color: inherit;
   text-decoration: none;
   font: clamp(22px, 2.3vw, 42px) Georgia, serif;
   letter-spacing: -0.04em;
 }
 
-.marca svg {
+.jogo .marca svg {
   width: 1em;
   margin-right: 0.7vw;
 }
 
-.marca span, .calendario small span {
+.jogo .marca span, .jogo .calendario small span {
   color: #ff914c;
 }
 
-.indicador {
+.jogo .indicador {
   padding-left: 2vw;
   border-left: 1px solid #465d50;
   font: bold clamp(15px, 1.42vw, 26px) Georgia, serif;
   white-space: nowrap;
 }
 
-.indicador img, .nivel b {
+.jogo .indicador img, .jogo .nivel b {
   margin-right: 0.65vw;
 }
 
-.indicador img {
+.jogo .indicador img {
   width: clamp(20px, 2vw, 36px);
   height: auto;
 }
 
-.indicador small {
+.jogo .indicador small {
   display: block;
   font: 600 clamp(12px, 1.02vw, 18px) Arial, sans-serif;
   color: #d3ddce;
   margin-bottom: 4px;
 }
 
-.nivel b {
+.jogo .nivel b {
   color: #ffcf5c;
   font-size: 1.5em;
 }
 
-.paisagem {
+.jogo .paisagem {
   position: relative;
   min-height: var(--altura);
   overflow: hidden;
   background: #52633c;
 }
 
-.fundo, .paisagem::after, .balao > img {
+.jogo .fundo, .jogo .paisagem::after, .jogo .balao > img {
   position: absolute;
   top: 0;
   left: 0;
@@ -89,19 +90,19 @@
   height: 100%;
 }
 
-.fundo {
+.jogo .fundo {
   position: fixed;
   object-fit: cover;
   object-position: 35% 72%;
 }
 
-.paisagem::after {
+.jogo .paisagem::after {
   content: "";
   background: linear-gradient(145deg, #082117db, transparent 37%);
   pointer-events: none;
 }
 
-.calendario {
+.jogo .calendario {
   position: absolute;
   z-index: 1;
   top: 5%;
@@ -109,33 +110,33 @@
   text-shadow: 0 2px 6px #0e2019;
 }
 
-.calendario small {
+.jogo .calendario small {
   font: bold clamp(11px, 1.02vw, 18px) monospace;
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
 
-.calendario h1 {
+.jogo .calendario h1 {
   font: bold clamp(38px, 4.1vw, 76px) Georgia, serif;
   margin: 0.07em 0 0.22em;
 }
 
-.progresso {
+.jogo .progresso {
   display: flex;
 }
 
-.progresso span {
+.jogo .progresso span {
   width: clamp(10px, 1.35vw, 27px);
   height: 4px;
   margin-right: 4px;
   background: #fff6ddbb;
 }
 
-.progresso .ativo {
+.jogo .progresso .ativo {
   background: #ff8c4c;
 }
 
-.tecnico {
+.jogo .tecnico {
   position: absolute;
   height: var(--personagem);
   bottom: -2px;
@@ -143,7 +144,7 @@
   filter: drop-shadow(3px 4px 2px #14211466);
 }
 
-.balao {
+.jogo .balao {
   position: absolute;
   z-index: 1;
   width: min(48vw, calc(71vw - var(--personagem) * 0.59));
@@ -156,11 +157,11 @@
   filter: drop-shadow(0 5px 6px #0e221a55);
 }
 
-.balao > img {
+.jogo .balao > img {
   z-index: -1;
 }
 
-.balao strong {
+.jogo .balao strong {
   position: absolute;
   left: 1.6em;
   top: -0.73em;
@@ -171,17 +172,17 @@
   box-shadow: 0 3px #0d251e;
 }
 
-.balao strong svg {
+.jogo .balao strong svg {
   width: 1em;
   margin-right: 0.3em;
   vertical-align: middle;
 }
 
-.balao h2 {
+.jogo .balao h2 {
   font: bold 1.55em/1.2 Georgia, serif;
   letter-spacing: -0.025em;
 }
-.decisao {
+.jogo .decisao {
   display: grid;
   grid-template-columns: 1fr 21%;
   align-items: stretch;
@@ -192,7 +193,7 @@
   font-size: clamp(14px, 1.25vw, 23px);
 }
 
-.opcoes {
+.jogo .opcoes {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(9px, 1.5vh, 16px) 1vw;
@@ -201,7 +202,7 @@
 }
 
 @media (min-width: 641px) {
-  .tres-opcoes .opcoes {
+  .jogo.tres-opcoes .opcoes {
     grid-template-columns: repeat(3, 1fr);
   }
 }
@@ -213,14 +214,14 @@
   border-radius: 7px;
 }
 
-.opcoes button {
+.jogo .opcoes button {
   padding: 0.48em 0.85em;
   background: #fff2d6;
   color: #16392d;
   text-align: left;
 }
 
-.opcoes b {
+.jogo .opcoes b {
   margin-right: 0.75em;
   padding: 0.34em 0.58em;
   background: #193e31;
@@ -229,28 +230,28 @@
   border-radius: 4px;
 }
 
-.opcoes span {
+.jogo .opcoes span {
   margin-left: auto;
   padding-left: 0.6em;
   white-space: nowrap;
 }
 
-.opcoes small {
+.jogo .opcoes small {
   display: block;
   white-space: normal;
 }
 
-.opcoes button[aria-pressed="false"]:hover:enabled {
+.jogo .opcoes button[aria-pressed="false"]:hover:enabled {
   background: #ffdcad;
 }
 
-.opcoes button[aria-pressed="true"] {
+.jogo .opcoes button[aria-pressed="true"] {
   background: #1b4537;
   border-color: #fff2d6;
   color: #fff2d6;
 }
 
-.opcoes button[aria-pressed="true"] b {
+.jogo .opcoes button[aria-pressed="true"] b {
   background: #ff914c;
   color: #132d22;
 }
@@ -264,11 +265,11 @@
   font: bold 1.24em Georgia, serif;
 }
 
-.confirmar:hover:enabled {
+.jogo .confirmar:hover:enabled {
   background: #ffab73;
 }
 
-.confirmar svg {
+.jogo .confirmar svg {
   width: 1.42em;
   flex-shrink: 0;
   margin-left: 0.65em;
@@ -289,7 +290,7 @@
   grid-template-rows: 1fr auto;
 }
 
-.resumo .paisagem {
+.jogo.resumo .paisagem {
   min-height: 320px;
 }
 .jogo .alternar {
@@ -303,11 +304,11 @@
   font-size: clamp(14px, 1.24vw, 21px);
 }
 
-.alternar:hover {
+.jogo .alternar:hover {
   background: #235540;
 }
 
-.confirmado {
+.jogo .confirmado {
   --personagem: min(40vw, 76vh);
   --espaco-tecnico: min(27vw, calc(var(--personagem) * 0.69));
   display: grid;
@@ -316,17 +317,17 @@
   padding: max(22px, calc(100vh - var(--barra) - var(--personagem) * 0.83 - 10vw)) 0 16px;
 }
 
-.confirmado .tecnico {
+.jogo .confirmado .tecnico {
   z-index: 2;
   pointer-events: none;
 }
 
 @media (min-width: 901px) {
-  .confirmado .tecnico {
+  .jogo .confirmado .tecnico {
     right: calc(var(--espaco-tecnico) - var(--personagem) * 0.71);
   }
 }
-.confirmado .balao {
+.jogo .confirmado .balao {
   position: relative;
   top: auto;
   right: auto;
@@ -345,7 +346,7 @@
   box-shadow: inset 0 -3px #f4e7ca;
 }
 
-.confirmado .balao::before {
+.jogo .confirmado .balao::before {
   content: "";
   position: absolute;
   top: 26%;
@@ -355,19 +356,19 @@
   border-left-color: #fff9ec;
 }
 
-.confirmado .balao strong, .estado-decisao {
+.jogo .confirmado .balao strong, .jogo .estado-decisao {
   display: flex;
   align-items: center;
   padding: 0.42em 0.78em;
   border-radius: 2em;
 }
 
-.confirmado .balao strong {
+.jogo .confirmado .balao strong {
   position: static;
   box-shadow: none;
 }
 
-.estado-decisao {
+.jogo .estado-decisao {
   color: #21573d;
   background: #e2f6e5;
   border: 1px solid #a2cbb0;
@@ -375,16 +376,16 @@
   text-transform: uppercase;
 }
 
-.estado-decisao svg {
+.jogo .estado-decisao svg {
   width: 1.24em;
   margin-right: 0.45em;
 }
 
-.resultado {
+.jogo .resultado {
   width: 100%;
 }
 
-.resultado p {
+.jogo .resultado p {
   margin: 0.5em 0 0.85em;
   padding-bottom: 0.55em;
   border-bottom: 1px solid #ddcfb3;
@@ -392,30 +393,30 @@
   font: 1.29em/1.3 Georgia, serif;
 }
 
-.resultado dl {
+.jogo .resultado dl {
   display: grid;
   grid-template-columns: 1fr 1fr 1.15fr;
   gap: 0.65em;
   margin-bottom: 1.1em;
 }
 
-.resultado dl div {
+.jogo .resultado dl div {
   position: relative;
   padding: 0.7em 0.4em 0.7em 2.85em;
   border-right: 1px solid #ddcfb3;
 }
 
-.resultado dl div:last-child {
+.jogo .resultado dl div:last-child {
   border-right: none;
 }
 
-.resultado dt {
+.jogo .resultado dt {
   color: #423a2b;
   font-size: 0.95em;
   margin-bottom: 0.28em;
 }
 
-.resultado dt img {
+.jogo .resultado dt img {
   position: absolute;
   top: 0.5em;
   left: 0.45em;
@@ -423,22 +424,22 @@
   filter: brightness(0.75);
 }
 
-.resultado dd {
+.jogo .resultado dd {
   font: bold 1.3em Georgia, serif;
 }
 
-.resultado dd span {
+.jogo .resultado dd span {
   display: block;
   margin-top: 0.1em;
   font: 0.65em Arial, sans-serif;
   color: #625b4b;
 }
 
-.resultado b {
+.jogo .resultado b {
   color: #237645;
 }
 
-.resultado .alerta {
+.jogo .resultado .alerta {
   color: #ad3b19;
 }
 
@@ -451,49 +452,49 @@
   box-shadow: 0 4px #bc5b1d;
 }
 
-.avancar:active {
+.jogo .avancar:active {
   transform: translateY(3px);
   box-shadow: none;
 }
 
 @media (min-width: 901px) and (max-width: 1099px) {
-  .confirmado .balao {
+  .jogo .confirmado .balao {
     width: 46vw;
   }
 }
 @media (max-width: 1199px) {
-  .resultado dl div {
+  .jogo .resultado dl div {
     padding: 0.55em 0.15em;
     text-align: center;
   }
 
-  .resultado dt {
+  .jogo .resultado dt {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.3em;
   }
 
-  .resultado dt img {
+  .jogo .resultado dt img {
     position: static;
     width: 1.55em;
   }
 
-  .resultado dd {
+  .jogo .resultado dd {
     font-size: 1.1em;
   }
 }
 
 @media (max-width: 1050px) {
-  .indicador {
+  .jogo .indicador {
     padding-left: 1.2vw;
   }
 
-  .opcoes b {
+  .jogo .opcoes b {
     margin-right: 0.5em;
   }
 
-  .opcoes button {
+  .jogo .opcoes button {
     padding: 0.45em 0.55em;
   }
 }
@@ -506,50 +507,50 @@
     min-height: 100vh;
   }
 
-  .barra {
+  .jogo .barra {
     display: grid;
     grid-template-columns: repeat(4, auto);
     gap: 13px 4px;
     padding: 12px var(--margem);
   }
 
-  .marca {
+  .jogo .marca {
     grid-column: 1 / 4;
   }
 
-  .marca svg {
+  .jogo .marca svg {
     margin-right: 8px;
   }
 
-  .indicador {
+  .jogo .indicador {
     border: 0;
     padding: 0;
   }
 
-  .nivel {
+  .jogo .nivel {
     grid-row: 1;
     grid-column: 4;
     justify-self: end;
   }
 
-  .balao {
+  .jogo .balao {
     width: 59vw;
     left: 2vw;
     top: max(186px, calc(100% - var(--personagem) * 0.71));
     padding: 2em 11.5vw 1.5em 1.4em;
   }
 
-  .balao h2 {
+  .jogo .balao h2 {
     font-size: 1.38em;
   }
 
-  .confirmado {
+  .jogo .confirmado {
     --personagem: min(47vw, 64vh);
     align-items: end;
     padding-block: 184px clamp(16px, calc(100vh - 535px), calc(var(--personagem) * 0.77 - 165px));
   }
 
-  .confirmado .balao {
+  .jogo .confirmado .balao {
     left: auto;
     width: 60vw;
     margin-right: 36vw;
@@ -560,17 +561,17 @@
     margin-top: 0.9em;
   }
 
-  .tecnico {
+  .jogo .tecnico {
     right: -3vw;
   }
 
-  .decisao {
+  .jogo .decisao {
     grid-template-columns: 1fr;
     gap: 14px;
     padding: 18px var(--margem);
   }
 
-  .opcoes {
+  .jogo .opcoes {
     border-right: 0;
     padding: 0;
     gap: 10px;
@@ -583,60 +584,60 @@
 
 /* Telemóveis na horizontal. */
 @media (min-width: 560px) and (max-width: 900px) and (max-height: 540px) {
-  .resumo .barra, .duas-opcoes .barra {
+  .jogo.resumo .barra, .jogo.duas-opcoes .barra {
     display: flex;
     min-height: 54px;
     padding-block: 6px;
     gap: 4px;
   }
 
-  .resumo .marca, .duas-opcoes .marca {
+  .jogo.resumo .marca, .jogo.duas-opcoes .marca {
     font-size: 18px;
   }
 
-  .resumo .indicador img, .resumo .nivel small,
-  .duas-opcoes .indicador img, .duas-opcoes .nivel small {
+  .jogo.resumo .indicador img, .jogo.resumo .nivel small, .jogo.duas-opcoes .indicador img,
+  .jogo.duas-opcoes .nivel small {
     display: none;
   }
 
-  .resumo .paisagem {
+  .jogo.resumo .paisagem {
     min-height: 154px;
     --personagem: 47vh;
   }
 
-  .resumo .calendario h1, .duas-opcoes .calendario h1 {
+  .jogo.resumo .calendario h1, .jogo.duas-opcoes .calendario h1 {
     font-size: 30px;
   }
 }
 
 @media (min-width: 560px) and (max-width: 960px) and (max-height: 540px) {
-  .resumo .confirmado {
+  .jogo.resumo .confirmado {
     --personagem: min(30vw, 65vh);
     align-items: center;
     padding: 16px 0 6px;
   }
 
-  .duas-opcoes .tecnico {
+  .jogo.duas-opcoes .tecnico {
     z-index: 1;
   }
 
-  .confirmado .tecnico, .duas-opcoes .tecnico {
+  .jogo .confirmado .tecnico, .jogo.duas-opcoes .tecnico {
     right: -3vw;
   }
 
-  .confirmado .balao {
+  .jogo .confirmado .balao {
     font-size: clamp(12px, 1.65vw, 14px);
     margin-right: 18vw;
     width: 43vw;
     padding: 0.9em;
   }
 
-  .resultado p {
+  .jogo .resultado p {
     font-size: 1.16em;
     margin: 0.5em 0;
   }
 
-  .resultado dl {
+  .jogo .resultado dl {
     margin-bottom: 0.75em;
   }
 }
@@ -651,42 +652,42 @@
     --altura: clamp(275px, calc(100vh - 425px), 550px);
   }
 
-  .barra {
+  .jogo .barra {
     grid-template-columns: 1fr 1fr;
     gap: 10px 12px;
   }
 
-  .marca {
+  .jogo .marca {
     grid-column: 1;
     font-size: clamp(18px, 5vw, 26px);
   }
 
-  .nivel {
+  .jogo .nivel {
     grid-column: 2;
   }
 
-  .indicador {
+  .jogo .indicador {
     font-size: clamp(14px, 3.6vw, 17px);
   }
 
-  .indicador img {
+  .jogo .indicador img {
     margin-right: 4px;
     width: 15px;
   }
 
-  .indicador small {
+  .jogo .indicador small {
     font-size: clamp(12px, 3vw, 14px);
   }
 
-  .nivel small {
+  .jogo .nivel small {
     display: none;
   }
 
-  .calendario h1 {
+  .jogo .calendario h1 {
     font-size: 32px;
   }
 
-  .balao {
+  .jogo .balao {
     width: 66vw;
     left: 1vw;
     top: max(172px, calc(100% - var(--personagem) * 0.65));
@@ -694,68 +695,68 @@
     font-size: 12px;
   }
 
-  .balao strong {
+  .jogo .balao strong {
     left: 4vw;
   }
 
-  .balao h2 {
+  .jogo .balao h2 {
     font-size: clamp(15px, 3.85vw, 19px);
   }
 
-  .tecnico {
+  .jogo .tecnico {
     right: clamp(-8vw, calc(34vw - var(--personagem) * 0.6), 0px);
   }
 
-  .opcoes {
+  .jogo .opcoes {
     grid-template-columns: 1fr;
     gap: 9px;
   }
 
-  .resumo .paisagem:not(.confirmado) {
+  .jogo.resumo .paisagem:not(.confirmado) {
     min-height: 250px;
   }
 
-  .opcoes button {
+  .jogo .opcoes button {
     padding: 0.58em 0.8em;
   }
 }
 
 @media (min-width: 560px) and (max-width: 640px) and (max-height: 540px) {
-  .resumo .indicador, .duas-opcoes .indicador {
+  .jogo.resumo .indicador, .jogo.duas-opcoes .indicador {
     font-size: 14px;
   }
 
-  .resumo .indicador small, .duas-opcoes .indicador small {
+  .jogo.resumo .indicador small, .jogo.duas-opcoes .indicador small {
     font-size: 12px;
   }
 
-  .confirmado .balao {
+  .jogo .confirmado .balao {
     width: 48vw;
     margin-right: 14vw;
     padding: 0.55em;
   }
 
-  .resultado p {
+  .jogo .resultado p {
     padding-bottom: 0.35em;
     line-height: 1.18;
   }
 
-  .resultado dl div {
+  .jogo .resultado dl div {
     padding-block: 0.38em;
   }
 
-  .confirmado .tecnico {
+  .jogo .confirmado .tecnico {
     right: -5vw;
   }
 }
 
 @media (min-width: 560px) and (max-width: 960px) and (max-height: 540px) {
-  .duas-opcoes .paisagem {
+  .jogo.duas-opcoes .paisagem {
     min-height: 175px;
     --personagem: min(30vw, 95%);
   }
 
-  .duas-opcoes .balao {
+  .jogo.duas-opcoes .balao {
     left: 39vw;
     top: 44%;
     width: 47vw;
@@ -763,39 +764,39 @@
     font-size: clamp(12px, 1.55vw, 14px);
   }
 
-  .duas-opcoes .decisao {
+  .jogo.duas-opcoes .decisao {
     grid-template-columns: 1fr 22%;
     padding: 10px 2vw;
     min-height: 78px;
   }
 
-  .duas-opcoes .opcoes {
+  .jogo.duas-opcoes .opcoes {
     grid-template-columns: 1fr 1fr;
   }
 
-  .duas-opcoes .confirmar {
+  .jogo.duas-opcoes .confirmar {
     padding: 0.4em;
     font-size: clamp(14px, 2.1vw, 17px);
   }
 }
 
 @media (max-width: 900px) and (orientation: portrait) {
-  .duas-opcoes .paisagem {
+  .jogo.duas-opcoes .paisagem {
     min-height: 235px;
   }
 
-  .duas-opcoes .balao {
+  .jogo.duas-opcoes .balao {
     top: max(150px, 36%);
   }
 }
 @media (max-width: 559px), (max-width: 640px) and (min-height: 541px) {
-  .resumo .confirmado {
+  .jogo.resumo .confirmado {
     --personagem: min(65vw, 36vh);
     grid-template-rows: 1fr auto;
     padding: 10px var(--margem) 3vh;
   }
 
-  .confirmado .tecnico {
+  .jogo .confirmado .tecnico {
     position: relative;
     z-index: 1;
     align-self: end;
@@ -803,13 +804,13 @@
     margin-bottom: calc(var(--personagem) * -0.5);
   }
 
-  .confirmado .balao {
+  .jogo .confirmado .balao {
     width: 100%;
     margin: 0;
     padding: 0.9em;
   }
 
-  .confirmado .balao::before {
+  .jogo .confirmado .balao::before {
     left: auto;
     top: -1em;
     right: 16%;
@@ -817,34 +818,34 @@
     border-color: transparent transparent #fff9ec;
   }
 
-  .resultado p {
+  .jogo .resultado p {
     font-size: 1.15em;
     margin: 0.6em 0;
   }
 }
 
 @media (max-width: 760px) {
-  .confirmado .balao strong {
+  .jogo .confirmado .balao strong {
     font-size: 0.9em;
     padding: 0.48em 0.6em;
   }
 
-  .estado-decisao {
+  .jogo .estado-decisao {
     font-size: 0.73em;
     padding-inline: 0.52em;
   }
 
-  .resultado dl {
+  .jogo .resultado dl {
     gap: 0.38em;
     grid-template-columns: 1fr 1fr 1.25fr;
   }
 
-  .resultado dt {
+  .jogo .resultado dt {
     flex-direction: column;
     font-size: 0.91em;
   }
 
-  .resultado dd {
+  .jogo .resultado dd {
     font-size: 1.05em;
   }
 
@@ -859,32 +860,403 @@
     --altura: clamp(274px, calc(100vh - 456px), 440px);
   }
 
-  .barra {
+  .jogo .barra {
     padding: 9px var(--margem);
     gap: 9px 2px;
   }
 
-  .indicador img {
+  .jogo .indicador img {
     width: 13px;
     margin-right: 2px;
   }
 
-  .calendario h1 {
+  .jogo .calendario h1 {
     font-size: 27px;
   }
 
-  .decisao {
+  .jogo .decisao {
     padding: 12px var(--margem);
     gap: 10px;
     font-size: 13px;
   }
 
-  .confirmado .balao {
+  .jogo .confirmado .balao {
     font-size: 12px;
     padding-inline: 0.65em;
   }
 
-  .opcoes button {
+  .jogo .opcoes button {
     padding: 0.46em 0.65em;
+  }
+}
+
+/* Introdução */
+.introducao {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #10251e url('/fundos/outono/mato.webp') 35% 72% / cover;
+  color: #fff5df;
+}
+
+.introducao header, .introducao .marca, .introducao button, .introducao .nome,
+.introducao .periodo, .introducao .periodo span, .introducao li {
+  display: flex;
+  align-items: center;
+}
+
+.introducao header {
+  justify-content: space-between;
+  padding: 0 2.8vw;
+  min-height: clamp(52px, 8.5vh, 96px);
+  background: #10251e;
+  border-bottom: 1px solid #637765;
+}
+
+.introducao .marca {
+  font: clamp(18px, 2.3vw, 42px) Georgia, serif;
+  letter-spacing: -0.04em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.introducao .marca svg, .introducao .nome svg {
+  width: 1em;
+  margin-right: 0.4em;
+}
+
+.introducao .marca span, .introducao small span {
+  color: #ff914c;
+}
+
+.introducao button {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  gap: 0.7em;
+}
+
+.introducao .saltar {
+  font: bold clamp(13px, 1.5vw, 26px) Arial, sans-serif;
+}
+
+.introducao .saltar svg {
+  width: 0.55em;
+}
+
+.introducao .saltar:hover {
+  color: #ff914c;
+}
+
+.introducao main {
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding: 2vh 0 14vh;
+  overflow: hidden;
+  background: linear-gradient(145deg, #082117db, transparent 37%);
+}
+
+.introducao .titulo {
+  position: absolute;
+  top: 4.5%;
+  left: 2.8vw;
+  text-shadow: 0 2px 6px #0e2019;
+}
+
+.introducao small {
+  font: bold clamp(11px, 1.25vw, 24px) monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.introducao h1 {
+  font: bold 3.95vw Georgia, serif;
+  margin: 0.08em 0 0.22em;
+}
+
+.introducao .progresso {
+  display: flex;
+  gap: 0.65vw;
+}
+
+.introducao .progresso span {
+  width: 2.4vw;
+  height: clamp(3px, 0.36vw, 7px);
+  background: #fff6ddbb;
+}
+
+.introducao .progresso .ativo {
+  background: #ff8c4c;
+}
+
+.introducao .tecnico {
+  position: absolute;
+  z-index: 1;
+  bottom: -3px;
+  right: 0.5vw;
+  width: 26vw;
+  max-height: 90%;
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+  filter: drop-shadow(3px 4px 2px #14211466);
+}
+
+.introducao .balao {
+  position: relative;
+  margin-left: 30.3vw;
+  width: 44.2vw;
+  padding: 0.95em 1.25em 1.3em;
+  color: #372719;
+  font: clamp(14px, 1.55vw, 3.15vh) Georgia, serif;
+  background: #fff9ec;
+  border: 2px solid #e6d5aa;
+  border-radius: 1.3em;
+  filter: drop-shadow(0 5px 6px #0e221a55);
+}
+
+.introducao .balao::before {
+  content: "";
+  position: absolute;
+  top: clamp(12%, calc(50% + 46vh - 26vw), 70%);
+  left: 100%;
+  border: solid transparent;
+  border-width: 1.45em 0 0.25em 2.7em;
+  border-left-color: #fff9ec;
+}
+
+.introducao .nome {
+  width: fit-content;
+  font: bold 1em Arial, sans-serif;
+  color: #fff6df;
+  background: #153c2e;
+  border-radius: 2em;
+  padding: 0.42em 0.78em;
+}
+
+.introducao p {
+  margin: 0.42em 0 0.7em;
+  font-size: 1.3em;
+  line-height: 1.28;
+}
+
+.introducao p b {
+  white-space: nowrap;
+}
+
+.introducao .periodo {
+  justify-content: space-between;
+  border-top: 1px solid #ddcfb3;
+  color: #153c2e;
+  font: bold 1.1em Arial, sans-serif;
+  padding: 0.85em 1em 0 0.4em;
+}
+
+.introducao .periodo svg {
+  width: 15%;
+}
+
+.introducao .periodo span {
+  border-left: 1px solid #ddcfb3;
+  padding-left: 6%;
+  color: #372719;
+  gap: 0.35em;
+}
+
+.introducao .periodo img {
+  width: 1.6em;
+}
+
+.introducao li {
+  gap: 1em;
+  padding: 0.45em 1em;
+  font-size: 1.07em;
+}
+
+.introducao li + li {
+  border-top: 1px solid #ddcfb3;
+}
+
+.introducao li img {
+  width: 2.4em;
+  filter: brightness(0.75);
+}
+
+.introducao li b {
+  display: block;
+  font-size: 1.18em;
+  color: #10251e;
+}
+
+.introducao .avancar {
+  justify-content: center;
+  width: 100%;
+  margin-top: 1em;
+  padding: 0.52em 0.3em;
+  background: #ff8c4c;
+  box-shadow: 0 0.15em #bc5b1d;
+  border-radius: 0.45em;
+  color: #10251e;
+  font: bold 1.3em Arial, sans-serif;
+}
+
+.introducao .avancar:hover {
+  background: #ffab73;
+}
+
+.introducao .avancar svg {
+  width: 1.35em;
+}
+
+@media (min-width: 560px) and (max-aspect-ratio: 3/2) {
+  .introducao main {
+    padding-top: 20vh;
+  }
+
+  .introducao .balao::before {
+    top: clamp(30%, calc(50% + 39vh - 26vw), 70%);
+  }
+}
+
+@media (max-width: 1000px), (min-aspect-ratio: 5/2) {
+  .introducao main {
+    padding-bottom: 10px;
+  }
+
+  .introducao .balao {
+    margin-left: 29vw;
+    width: 48vw;
+    font-size: clamp(13px, 1.5vw, 2.8vh);
+    padding: 0.9em;
+  }
+
+  .introducao .periodo, .introducao li {
+    padding-inline: 0;
+    font-size: 1em;
+  }
+
+  .introducao h1 {
+    font-size: 3.7vw;
+  }
+
+  .introducao li {
+    gap: 0.7em;
+    padding-block: 0.38em;
+  }
+
+  .introducao .avancar {
+    margin-top: 0.65em;
+  }
+}
+
+@media (max-width: 1000px), (min-aspect-ratio: 5/2), (max-height: 480px) {
+  .introducao .tecnico {
+    width: 23vw;
+  }
+}
+
+@media (max-height: 480px) and (min-width: 560px) {
+  .introducao header {
+    min-height: 44px;
+  }
+
+  .introducao main {
+    padding: 6px 0;
+  }
+
+  .introducao .balao {
+    width: 50vw;
+    margin-left: 27vw;
+    padding: 0.6em 0.9em 0.8em;
+  }
+
+  .introducao h1 {
+    font-size: 3.4vw;
+  }
+
+  .introducao small {
+    font-size: 1.5vw;
+  }
+
+  .introducao li {
+    padding-block: clamp(2px, calc(5vh - 14px), 7px);
+  }
+
+  .introducao .avancar {
+    font-size: 1.15em;
+    margin-top: 0.4em;
+  }
+}
+
+@media (max-width: 559px), (max-width: 1000px) and (orientation: portrait) {
+  .introducao main {
+    grid-template-rows: 1fr auto;
+    align-items: end;
+    padding: 16px 4vw 4vh;
+  }
+
+  .introducao .titulo {
+    top: 5%;
+    left: 4vw;
+  }
+
+  .introducao h1 {
+    font-size: 8vw;
+  }
+
+  .introducao .progresso {
+    gap: 6px;
+  }
+
+  .introducao .progresso span {
+    width: 6vw;
+  }
+
+  .introducao .tecnico {
+    position: relative;
+    z-index: 0;
+    justify-self: end;
+    width: min(52vw, 32vh);
+    max-height: none;
+    bottom: 0;
+    right: -3vw;
+    margin-bottom: -24%;
+  }
+
+  .introducao .balao {
+    width: 100%;
+    margin: 0;
+    padding: 1em;
+    font-size: clamp(14px, 3.9vw, 21px);
+  }
+
+  .introducao .balao::before {
+    left: auto;
+    top: -1em;
+    right: 12%;
+    border-width: 0 0.9em 1em;
+    border-color: transparent transparent #fff9ec;
+  }
+
+  .introducao .periodo span {
+    padding-left: 3%;
+  }
+
+  .introducao li {
+    padding-block: min(0.6em, 1vh);
+  }
+}
+
+@media (max-width: 559px) and (max-height: 640px) {
+  .introducao main {
+    padding-block: 8px 14px;
+  }
+
+  .introducao li {
+    padding-block: 0.3em;
   }
 }
