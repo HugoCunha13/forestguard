@@ -55,9 +55,11 @@ export const useJogoStore = defineStore('jogo', {
 
     proximaDecisao() {
       if (!this.escolhaConfirmada) return null
+
+      const destino = this.escolhaConfirmada.proximaDecisaoId
+
       return this.decisoes.find(d =>
-        d.id === this.escolhaConfirmada.proximaDecisaoId &&
-        d.mes === this.mesAtual + 1
+        d.id === destino && d.mes === this.mesAtual + 1
       )
     },
 
@@ -71,11 +73,13 @@ export const useJogoStore = defineStore('jogo', {
 
       if (this.escolhaConfirmada && this.escolhaConfirmada.acaoId === 'plantar') {
         fundo += plantouAntes ? '-mista' : '-plantacao'
-      } else if (plantouAntes) {
+      } 
+      else if (plantouAntes) {
         fundo += '-jovens'
       }
 
-      if (this.recursosEmergencia > 30) fundo += '-emergencia'
+      if (this.recursosEmergencia > 30) 
+        fundo += '-emergencia'
       return `/fundos/${this.decisaoAtual.estacao}/${fundo}.webp`
     }
   },
@@ -118,7 +122,11 @@ export const useJogoStore = defineStore('jogo', {
       if (escolha.resilienciaEmSetembro) {
         mensagem += ' Em setembro, a resiliência pode aumentar até ' + pontos(escolha.resilienciaEmSetembro) + '.'
       }
+      const escolhaRegistada = { ...escolha, mensagem }
 
+      if (this.mesAtual === 1) {
+        escolhaRegistada.proximaDecisaoId = novaEmergencia >= 50 ? 'S03' : 'S02'
+      }
       this.historicoDecisoes.push({
         mes: this.mesAtual,
         nomeMes: this.nomeMes,
@@ -128,7 +136,7 @@ export const useJogoStore = defineStore('jogo', {
         emergenciaAnterior: this.recursosEmergencia,
         opcoes: this.opcoes,
         bloqueadas: this.opcoes.filter(opcao => opcao.custo > this.orcamento),
-        escolha: { ...escolha, mensagem }
+        escolha: escolhaRegistada
       })
 
       this.orcamento -= escolha.custo
