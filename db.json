@@ -11,5 +11,116 @@
       "id": "n9D8gRWUfGU"
     }
   ],
-  "$schema": "./node_modules/json-server/schema.json"
+  "acoes": [
+    {
+      "id": "limpar",
+      "nome": "Limpar terrenos",
+      "custo": 350,
+      "risco": -20,
+      "terreno": "limpo",
+      "mensagem": "Limpámos o mato."
+    },
+    {
+      "id": "plantar",
+      "nome": "Plantar espécies autóctones",
+      "custo": 400,
+      "resilienciaEmSetembro": 20,
+      "mensagem": "Plantámos espécies autóctones. À medida que crescerem, vão tornar a floresta mais resistente."
+    },
+    {
+      "id": "reforcar",
+      "nome": "Reforçar os meios de emergência",
+      "custo": 300,
+      "emergencia": 30,
+      "mensagem": "Reforçámos os meios de emergência."
+    },
+    {
+      "id": "adiar",
+      "nome": "Adiar investimento",
+      "custo": 0,
+      "mensagem": "Mantivemos o orçamento para os próximos meses."
+    },
+    {
+      "id": "poupar",
+      "nome": "Poupar orçamento",
+      "custo": 0,
+      "risco": 5,
+      "mensagem": "Poupámos dinheiro, mas o mato cresceu."
+    }
+  ],
+  "decisoes": [
+    {
+      "id": "S01",
+      "titulo": "Gestão inicial da floresta",
+      "personagem": "Técnico ambiental",
+      "mes": 1,
+      "ciclo": 1,
+      "estacao": "outono",
+      "pergunta": "É outubro. Onde pretendes investir para preparar a floresta?",
+      "opcoes": [
+        { "acaoId": "limpar" },
+        { "acaoId": "plantar" },
+        { "acaoId": "reforcar" },
+        { "acaoId": "adiar" }
+      ],
+      "perguntas": []
+    },
+    {
+      "id": "S02",
+      "titulo": "Falta de meios de emergência",
+      "personagem": "Técnico ambiental",
+      "mes": 2,
+      "ciclo": 1,
+      "estacao": "outono",
+      "pergunta": "Temos poucos meios para combater incêndios. O que fazemos?",
+      "perguntaAposPlantacao": "As árvores já crescem. Faltam meios de emergência. O que fazemos?",
+      "opcoes": [
+        { "acaoId": "reforcar", "proximaDecisaoId": "S04" },
+        { "acaoId": "plantar", "proximaDecisaoId": "S04" },
+        { "acaoId": "adiar", "proximaDecisaoId": "S04" }
+      ],
+      "perguntas": []
+    },
+    {
+      "id": "S03",
+      "titulo": "Gestão dos recursos disponíveis",
+      "personagem": "Técnico ambiental",
+      "mes": 2,
+      "ciclo": 1,
+      "estacao": "outono",
+      "pergunta": "Já reforçámos os meios de emergência. Qual é o próximo passo?",
+      "opcoes": [
+        { "acaoId": "limpar", "custo": 250, "risco": -15, "proximaDecisaoId": "S04" },
+        { "acaoId": "plantar", "proximaDecisaoId": "S04" },
+        { "acaoId": "poupar", "terreno": "mato-denso", "proximaDecisaoId": "S04" }
+      ],
+      "perguntas": []
+    },
+    {
+      "id": "S04",
+      "titulo": "Recuperação após o verão anterior",
+      "personagem": "Técnico ambiental",
+      "mes": 3,
+      "ciclo": 1,
+      "estacao": "inverno",
+      "pergunta": "A floresta ainda recupera do verão. Plantamos já ou esperamos?",
+      "perguntaAposPlantacao": "As árvores estão a crescer. Plantamos mais ou esperamos?",
+      "opcoes": [
+        { "acaoId": "plantar", "proximaDecisaoId": "S05" },
+        { "acaoId": "adiar", "nome": "Adiar recuperação", "proximaDecisaoId": "S05" }
+      ],
+      "perguntas": []
+    },
+    {
+      "id": "S05",
+      "titulo": "",
+      "personagem": "",
+      "mes": 4,
+      "ciclo": 1,
+      "estacao": "inverno",
+      "pergunta": "",
+      "opcoes": [],
+      "perguntas": []
+    }
+  ]
 }

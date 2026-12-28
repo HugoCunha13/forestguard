@@ -1,5 +1,9 @@
 <template>
-  <div class="jogo">
+  <div class="jogo" :key="jogo.mesAtual" :class="{
+    resumo: confirmada || entrada,
+    'tres-opcoes': jogo.opcoes.length === 3 && !confirmada,
+    'duas-opcoes': jogo.opcoes.length === 2 && !confirmada
+  }">
     <header class="barra">
       <RouterLink class="marca" to="/" aria-label="Voltar ao início">
         <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#ff8c4c" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
@@ -11,86 +15,120 @@
 
       <div class="indicador">
         <img src="/icones/orcamento.svg" alt="" />
-        <span><small>Orçamento</small>{{ jogo.budget }} €</span>
+        <span><small>Orçamento</small>{{ jogo.orcamento }} €</span>
       </div>
       <div class="indicador">
         <img src="/icones/risco.svg" alt="" />
-        <span><small>Risco</small>{{ jogo.fireRisk }} / 100</span>
+        <span><small>Risco</small>{{ jogo.riscoIncendio }} / 100</span>
       </div>
       <div class="indicador">
         <img src="/icones/resiliencia.svg" alt="" />
-        <span><small>Resiliência</small>{{ jogo.ecoResilience }} / 100</span>
+        <span><small>Resiliência</small>{{ jogo.resilienciaEcologica }} / 100</span>
       </div>
       <div class="indicador">
         <img src="/icones/emergencia.svg" alt="" />
-        <span><small>Emergência</small>{{ jogo.emergencyResources }} / 100</span>
+        <span><small>Emergência</small>{{ jogo.recursosEmergencia }} / 100</span>
       </div>
       <div class="indicador nivel">
         <b aria-hidden="true">★</b>
-        <span><small>{{ jogo.currentLevel }}</small>{{ jogo.xp }} XP</span>
+        <span><small>{{ jogo.nivelAtual }}</small>{{ jogo.pontosExperiencia }} XP</span>
       </div>
     </header>
 
-    <main>
-      <section class="paisagem" aria-labelledby="mes">
-        <img class="fundo" :src="fundoAtual" alt="Floresta da Serra do Vale" />
+    <main v-if="erro" class="decisao">
+      <p role="alert">{{ erro }}</p>
+      <button class="confirmar" @click="carregarJogo">Tentar novamente</button>
+    </main>
+    <p v-else-if="!decisao" role="status">A carregar as decisões…</p>
+    <main v-else>
+      <section class="paisagem" :class="{
+        confirmado: confirmada && mostrarResultado
+      }" aria-labelledby="mes">
+        <img class="fundo" :src="jogo.fundoAtual" alt="Floresta da Serra do Vale" />
 
         <div class="calendario">
-          <small>Serra do Vale <span>/</span> Ciclo 0{{ jogo.currentCycle }}</small>
-          <h1 id="mes">{{ jogo.monthName }}</h1>
-          <div class="progresso" :aria-label="'Mês ' + jogo.currentMonth + ' de 11'" role="img">
-            <span v-for="mes in 11" :key="mes" :class="{ ativo: mes <= jogo.currentMonth }"></span>
+          <small>Serra do Vale <span>/</span> Ciclo 0{{ jogo.cicloAtual }}</small>
+          <h1 id="mes">{{ jogo.nomeMes }}</h1>
+          <div class="progresso" :aria-label="'Mês ' + jogo.mesAtual + ' de 11'" role="img">
+            <span v-for="mes in 11" :key="mes" :class="{ ativo: mes <= jogo.mesAtual }"></span>
           </div>
-        </div>
-
-        <img class="tecnico" src="/personagens/tecnico.webp" alt="" />
-        <div class="balao">
-          <img src="/personagens/balao.webp" alt="" />
-          <strong>
-            <svg viewBox="0 0 24 24" fill="#ff914c" aria-hidden="true">
-              <path d="M2 22v-3h3v-4H3v-5h3V7h5V5h6V3h5v9h-2v4h-3v2h-7v-2h2v-3h3v-3h2V8h-3v2h-3v2H9v2H7v5H5v3Z" />
-            </svg>
-            {{ decisao.character }}
-          </strong>
-          <h2 aria-live="polite">{{ fala }}</h2>
-        </div>
-      </section>
-
-      <section v-if="!jogo.escolhaConfirmada" class="decisao" aria-label="Escolhe uma ação">
-        <div class="opcoes">
-          <button
-            v-for="opcao in decisao.choices"
-            :key="opcao.id"
-            :aria-pressed="escolha === opcao"
-            :disabled="custo(opcao) > jogo.budget"
-            @click="escolha = opcao"
-          >
-            <b>{{ opcao.id.slice(-1) }}</b>
-            {{ opcao.label }}
-            <span>{{ custo(opcao) }} €</span>
+          <button v-if="confirmada" class="alternar" :aria-expanded="mostrarResultado" @click="alternarResultado">
+            {{ mostrarResultado ? 'Ver floresta' : 'Ver resultado' }}
           </button>
         </div>
-        <button
-          class="confirmar"
-          :disabled="!escolha || custo(escolha) > jogo.budget"
-          @click="jogo.confirmarDecisao(escolha)"
-        >
-          Confirmar decisão
-          <svg viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M1 10h28M21 2l8 8-8 8" />
-          </svg>
-        </button>
+
+        <template v-if="!entrada && (!confirmada || mostrarResultado)">
+          <img class="tecnico" src="/personagens/tecnico.webp" alt="" />
+          <div class="balao">
+            <img v-if="!confirmada" src="/personagens/balao.webp" alt="" />
+            <strong>
+              <svg viewBox="0 0 24 24" fill="#ff914c" aria-hidden="true"><path d="M2 22v-3h3v-4H3v-5h3V7h5V5h6V3h5v9h-2v4h-3v2h-7v-2h2v-3h3v-3h2V8h-3v2h-3v2H9v2H7v5H5v3Z" /></svg>
+              {{ decisao.personagem }}
+            </strong>
+            <small v-if="confirmada" class="estado-decisao">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="10" fill="currentColor" />
+                <path d="m5 10 3.5 3.5L15 7" stroke="#fff5df" stroke-width="2.4" />
+              </svg>
+              Decisão confirmada
+            </small>
+            <div v-if="confirmada" class="resultado" role="status">
+              <p>{{ fala }}</p>
+
+              <dl>
+                <div>
+                  <dt><img src="/icones/orcamento.svg" alt="" />Custo</dt>
+                  <dd>{{ confirmada.custo }} €</dd>
+                </div>
+                <div>
+                  <dt><img src="/icones/orcamento.svg" alt="" />Saldo</dt>
+                  <dd>{{ jogo.orcamento }} €</dd>
+                </div>
+                <div v-if="confirmada.resilienciaEmSetembro">
+                  <dt><img src="/icones/resiliencia.svg" alt="" />Resiliência</dt>
+                  <dd>+{{ ganhoPrevisto }} pts <span>em setembro</span></dd>
+                </div>
+                <div v-else-if="confirmada.emergencia">
+                  <dt><img src="/icones/emergencia.svg" alt="" />Emergência</dt>
+                  <dd>{{ jogo.registoAtual.emergenciaAnterior }} → <b>{{ jogo.recursosEmergencia }}</b></dd>
+                </div>
+                <div v-else>
+                  <dt><img src="/icones/risco.svg" alt="" />Risco</dt>
+                  <dd v-if="jogo.registoAtual.riscoAnterior === jogo.riscoIncendio">Sem alteração</dd>
+                  <dd v-else>
+                    {{ jogo.registoAtual.riscoAnterior }} →
+                    <b :class="{ alerta: jogo.riscoIncendio > jogo.registoAtual.riscoAnterior }">{{ jogo.riscoIncendio }}</b>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <h2 v-else aria-live="polite">{{ fala }}</h2>
+
+            <button v-if="confirmada && jogo.proximaDecisao" class="confirmar avancar" @click="avancarMes">
+              Avançar para {{ jogo.proximoMes.toLowerCase() }}
+              <svg viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M1 10h28M21 2l8 8-8 8" />
+              </svg>
+            </button>
+          </div>
+        </template>
       </section>
 
-      <section v-else class="decisao concluida" aria-label="Resultado da decisão">
-        <button v-if="jogo.proximaDecisao" class="confirmar" @click="avancarMes">
-          Avançar para {{ jogo.proximoMes }}
-        </button>
-        <div class="resultado" role="status">
-          <small>Decisão confirmada</small>
-          <h2>{{ jogo.escolhaConfirmada.label }}</h2>
-          <p>Gastaste {{ custo(jogo.escolhaConfirmada) }} €. Restam {{ jogo.budget }} €.</p>
+      <section v-if="!entrada && !confirmada" class="decisao" aria-label="Escolhe uma ação">
+        <div class="opcoes">
+          <button v-for="(opcao, indice) in jogo.opcoes" :key="opcao.acaoId" :aria-pressed="escolha !== null && escolha.acaoId === opcao.acaoId" :disabled="opcao.custo > jogo.orcamento" @click="escolha = opcao">
+            <b>{{ letras[indice] }}</b>
+            {{ opcao.nome }}
+            <span>
+              {{ opcao.custo }} €
+              <small v-if="opcao.custo > jogo.orcamento">Orçamento insuficiente</small>
+            </span>
+          </button>
         </div>
+        <button class="confirmar" :disabled="!escolha || escolha.custo > jogo.orcamento" @click="confirmarDecisao">
+          Confirmar decisão
+          <svg viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <path d="M1 10h28M21 2l8 8-8 8" /></svg>
+        </button>
       </section>
     </main>
   </div>
@@ -105,8 +143,15 @@ export default {
   data() {
     return {
       jogo: useJogoStore(),
-      escolha: null
+      escolha: null,
+      mostrarResultado: true,
+      letras: ['A', 'B', 'C', 'D'],
+      erro: ''
     }
+  },
+
+  created() {
+    this.carregarJogo()
   },
 
   computed: {
@@ -114,28 +159,68 @@ export default {
       return this.jogo.decisaoAtual
     },
 
-    fundoAtual() {
-      if (this.jogo.escolhaConfirmada) {
-        return this.jogo.escolhaConfirmada.background
-      }
-      return this.decisao.background
+    confirmada() {
+      return this.jogo.escolhaConfirmada
+    },
+
+    entrada() {
+      return this.decisao && !this.jogo.opcoes.length
+    },
+
+    plantacaoConfirmada() {
+      if (!this.confirmada || this.confirmada.acaoId !== 'plantar') return null
+      return this.jogo.opcoes.find(opcao => opcao.acaoId === this.confirmada.acaoId)
     },
 
     fala() {
-      if (this.jogo.escolhaConfirmada) {
-        return this.jogo.escolhaConfirmada.feedback
+      if (this.plantacaoConfirmada) return this.plantacaoConfirmada.mensagem
+      if (this.confirmada) return this.confirmada.mensagem
+
+      const plantouNoMesAnterior = this.jogo.historicoDecisoes.some(r =>
+        r.mes === this.jogo.mesAtual - 1 && r.escolha.acaoId === 'plantar'
+      )
+
+      if (plantouNoMesAnterior && this.decisao.perguntaAposPlantacao) {
+        return this.decisao.perguntaAposPlantacao
       }
-      return this.decisao.text
+
+      return this.decisao.pergunta
+    },
+    ganhoPrevisto() {
+      if (!this.confirmada) return 0
+
+      const pendentes = this.jogo.historicoDecisoes
+        .filter(r => r.mes < this.jogo.mesAtual)
+        .reduce((total, r) => total + (r.escolha.resilienciaEmSetembro || 0), 0)
+
+      const margem = Math.max(0, 100 - this.jogo.resilienciaEcologica - pendentes)
+
+      return Math.min(this.confirmada.resilienciaEmSetembro || 0, margem)
     }
   },
 
   methods: {
-    custo(opcao) {
-      return Math.abs(opcao.effects.budget || 0)
+    async carregarJogo() {
+      this.erro = ''
+      try {
+        await this.jogo.carregarDecisoes()
+      } catch (erro) {
+        this.erro = 'Não foi possível carregar as decisões. Verifica a ligação ao servidor.'
+      }
+    },
+
+    confirmarDecisao() {
+      if (!this.escolha || this.confirmada) return
+      this.jogo.confirmarDecisao(this.escolha.acaoId)
+    },
+
+    alternarResultado() {
+      this.mostrarResultado = !this.mostrarResultado
     },
 
     avancarMes() {
-      this.jogo.nextMonth()
+      if (!this.mostrarResultado) return
+      this.jogo.avancarMes()
       this.escolha = null
     }
   }

@@ -1,72 +1,157 @@
 import { defineStore } from 'pinia'
-import decisoes from '../data/decisoes.json'
+import * as api from '../api/api.js'
 
+const API_URL = 'http://localhost:3000'
 const meses = [
-  'Outubro', 'Novembro', 'Dezembro', 'Janeiro','Fevereiro', 'Março', 'Abril', 'Maio','Junho', 'Julho', 'Agosto', 'Setembro'
+  'Outubro', 'Novembro', 'Dezembro', 'Janeiro', 'Fevereiro', 'Março','Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro'
 ]
+
+function pontos(valor) {
+  return valor === 1 ? '1 ponto' : valor + ' pontos'
+}
+
+function descreverAlteracao(indicador, diferenca) {
+  if (diferenca > 0) return indicador + ' aumentou ' + pontos(diferenca) + '.'
+  if (diferenca < 0) return indicador + ' diminuiu ' + pontos(-diferenca) + '.'
+  return indicador + ' ficou igual.'
+}
 
 export const useJogoStore = defineStore('jogo', {
   state: () => ({
-    budget: 1800,
-    fireRisk: 50,
-    ecoResilience: 50,
-    emergencyResources: 30,
-    xp: 0,
-    decisionHistory: [],
-    decisaoAtual: decisoes.find(d => d.storyletId === 'S01'),
-    currentMonth: 1,
-    currentCycle: 1,
-    currentLevel: 'Aprendiz'
+    orcamento: 1800,
+    riscoIncendio: 50,
+    resilienciaEcologica: 50,
+    recursosEmergencia: 30,
+    pontosExperiencia: 0,
+    nivelAtual: 'Aprendiz',
+    mesAtual: 1,
+    cicloAtual: 1,
+    terreno: 'mato',
+    acoes: [],
+    decisoes: [],
+    decisaoAtual: null,
+    historicoDecisoes: []
   }),
 
   getters: {
-    monthName: (state) => meses[state.currentMonth - 1],
-    proximoMes: (state) => meses[state.currentMonth],
-    escolhaConfirmada: (state) =>
-      state.decisionHistory[state.currentMonth - 1],
+    nomeMes: (state) => meses[state.mesAtual - 1],
+    proximoMes: (state) => meses[state.mesAtual],
+
+    opcoes() {
+      if (!this.decisaoAtual) return []
+      return this.decisaoAtual.opcoes.map(opcao => {
+        const acao = this.acoes.find(a => a.id === opcao.acaoId)
+        return { ...acao, ...opcao }
+      })
+    },
+
+    registoAtual() {
+      return this.historicoDecisoes.find(r => r.mes === this.mesAtual)
+    },
+
+    escolhaConfirmada() {
+      return this.registoAtual ? this.registoAtual.escolha : null
+    },
 
     proximaDecisao() {
-      const escolha = this.escolhaConfirmada
-      if (!escolha || !escolha.nextNode) return null
+      if (!this.escolhaConfirmada) return null
 
-      return decisoes.find(d =>
-        d.storyletId === escolha.nextNode &&
-        d.conditions.currentMonth === this.currentMonth + 1 &&
-        d.choices.length > 0
+      const destino = this.escolhaConfirmada.proximaDecisaoId
+
+      return this.decisoes.find(d =>
+        d.id === destino && d.mes === this.mesAtual + 1
       )
+    },
+
+    fundoAtual() {
+      if (!this.decisaoAtual) return ''
+
+      let fundo = this.terreno
+      const plantouAntes = this.historicoDecisoes.some(r =>
+        r.mes < this.mesAtual && r.escolha.acaoId === 'plantar'
+      )
+
+      if (this.escolhaConfirmada && this.escolhaConfirmada.acaoId === 'plantar') {
+        fundo += plantouAntes ? '-mista' : '-plantacao'
+      } 
+      else if (plantouAntes) {
+        fundo += '-jovens'
+      }
+
+      if (this.recursosEmergencia > 30) 
+        fundo += '-emergencia'
+      return `/fundos/${this.decisaoAtual.estacao}/${fundo}.webp`
     }
   },
 
   actions: {
-    confirmarDecisao(opcao) {
-      if (!opcao || this.escolhaConfirmada) return
-      if (!this.decisaoAtual.choices.includes(opcao)) return
+    async carregarDecisoes() {
+      if (this.decisaoAtual) return
 
-      const efeitos = opcao.effects
-      const custo = Math.abs(efeitos.budget || 0)
+      const acoes = await api.get(API_URL, 'acoes')
+      const decisoes = await api.get(API_URL, 'decisoes')
+      const inicial = decisoes.find(d => d.id === 'S01')
 
-      if (custo > this.budget) return
+      if (!inicial || !inicial.opcoes.length || decisoes.some(d =>
+        d.opcoes.some(opcao => !acoes.find(a => a.id === opcao.acaoId))
+      )) {
+        throw new Error('Decisões incompletas.')
+      }
 
-      this.budget -= custo
-
-      this.fireRisk = Math.max(
-        0, this.fireRisk + (efeitos.fireRisk || 0)
-      )
-
-      this.emergencyResources = Math.min(
-        100, this.emergencyResources + (efeitos.emergencyResources || 0)
-      )
-
-      this.decisionHistory.push(opcao)
+      this.acoes = acoes
+      this.decisoes = decisoes
+      this.decisaoAtual = inicial
     },
 
-    nextMonth() {
+    confirmarDecisao(acaoId) {
+      if (this.escolhaConfirmada) return
+
+      const escolha = this.opcoes.find(opcao => opcao.acaoId === acaoId)
+      if (!escolha || !(escolha.custo >= 0 && escolha.custo <= this.orcamento)) return
+
+      const novoRisco = Math.max(0, Math.min(100, this.riscoIncendio + (escolha.risco || 0)))
+      const novaEmergencia = Math.max(0, Math.min(100, this.recursosEmergencia + (escolha.emergencia || 0)))
+
+      let mensagem = escolha.mensagem
+      if (escolha.risco || escolha.acaoId === 'adiar' || escolha.acaoId === 'limpar') {
+        mensagem += ' ' + descreverAlteracao('O risco de incêndio', novoRisco - this.riscoIncendio)
+      }
+      if (escolha.emergencia) {
+        mensagem += ' ' + descreverAlteracao('A capacidade de resposta', novaEmergencia - this.recursosEmergencia)
+      }
+      if (escolha.resilienciaEmSetembro) {
+        mensagem += ' Em setembro, a resiliência pode aumentar até ' + pontos(escolha.resilienciaEmSetembro) + '.'
+      }
+      const escolhaRegistada = { ...escolha, mensagem }
+
+      if (this.mesAtual === 1) {
+        escolhaRegistada.proximaDecisaoId = novaEmergencia >= 50 ? 'S03' : 'S02'
+      }
+      this.historicoDecisoes.push({
+        mes: this.mesAtual,
+        nomeMes: this.nomeMes,
+        decisaoId: this.decisaoAtual.id,
+        orcamentoAnterior: this.orcamento,
+        riscoAnterior: this.riscoIncendio,
+        emergenciaAnterior: this.recursosEmergencia,
+        opcoes: this.opcoes,
+        bloqueadas: this.opcoes.filter(opcao => opcao.custo > this.orcamento),
+        escolha: escolhaRegistada
+      })
+
+      this.orcamento -= escolha.custo
+      this.riscoIncendio = novoRisco
+      this.recursosEmergencia = novaEmergencia
+      if (escolha.terreno) this.terreno = escolha.terreno
+    },
+
+    avancarMes() {
       const seguinte = this.proximaDecisao
       if (!seguinte) return
 
       this.decisaoAtual = seguinte
-      this.currentMonth = seguinte.conditions.currentMonth
-      this.currentCycle = seguinte.conditions.currentCycle
+      this.mesAtual = seguinte.mes
+      this.cicloAtual = seguinte.ciclo
     }
   }
 })
