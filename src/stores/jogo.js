@@ -30,7 +30,8 @@ export const useJogoStore = defineStore('jogo', {
     acoes: [],
     decisoes: [],
     decisaoAtual: null,
-    historicoDecisoes: []
+    historicoDecisoes: [],
+    perguntasRespondidas: []
   }),
 
   getters: {
@@ -51,6 +52,16 @@ export const useJogoStore = defineStore('jogo', {
 
     escolhaConfirmada() {
       return this.registoAtual ? this.registoAtual.escolha : null
+    },
+
+    perguntaAtual() {
+      if (!this.escolhaConfirmada) return null
+      return this.decisaoAtual.perguntas[0]
+    },
+
+    respostaAtual() {
+      if (!this.perguntaAtual) return null
+      return this.perguntasRespondidas.find(r => r.perguntaId === this.perguntaAtual.id)
     },
 
     proximaDecisao() {
@@ -119,10 +130,19 @@ export const useJogoStore = defineStore('jogo', {
       if (escolha.emergencia) {
         mensagem += ' ' + descreverAlteracao('A capacidade de resposta', novaEmergencia - this.recursosEmergencia)
       }
-      if (escolha.resilienciaEmSetembro) {
-        mensagem += ' Em setembro, a resiliência pode aumentar até ' + pontos(escolha.resilienciaEmSetembro) + '.'
-      }
       const escolhaRegistada = { ...escolha, mensagem }
+      if (escolha.resilienciaEmSetembro) {
+        const pendentes = this.historicoDecisoes.reduce((total, r) =>
+          total + (r.escolha.resilienciaEmSetembro || 0), 0)
+        const margem = Math.max(0, 100 - this.resilienciaEcologica - pendentes)
+        const ganho = Math.min(escolha.resilienciaEmSetembro, margem)
+        escolhaRegistada.resilienciaEmSetembro = ganho
+        if (ganho > 0) {
+          escolhaRegistada.mensagem += ' Em setembro, a resiliência vai aumentar ' + pontos(ganho) + '.'
+        } else {
+          escolhaRegistada.mensagem = 'Plantámos mais árvores. As plantações anteriores já garantem a resiliência máxima em setembro.'
+        }
+      }
 
       if (this.mesAtual === 1) {
         escolhaRegistada.proximaDecisaoId = novaEmergencia >= 50 ? 'S03' : 'S02'
@@ -145,13 +165,23 @@ export const useJogoStore = defineStore('jogo', {
       if (escolha.terreno) this.terreno = escolha.terreno
     },
 
+    registarResposta(indice) {
+      const pergunta = this.perguntaAtual
+      if (!pergunta || this.respostaAtual || !pergunta.opcoes[indice]) return
+
+      const correta = indice === pergunta.respostaCorreta
+      this.perguntasRespondidas.push({ perguntaId: pergunta.id, indice, correta })
+      if (correta) this.pontosExperiencia += pergunta.xp
+    },
+
     avancarMes() {
       const seguinte = this.proximaDecisao
-      if (!seguinte) return
+      if (!seguinte || (this.perguntaAtual && !this.respostaAtual)) return
 
       this.decisaoAtual = seguinte
       this.mesAtual = seguinte.mes
       this.cicloAtual = seguinte.ciclo
+      if (this.cicloAtual === 2) this.nivelAtual = 'Gestor'
     }
   }
 })

@@ -1,14 +1,17 @@
 /* Jogo */
+.jogo, .introducao {
+  --barra: clamp(64px, 9.5vh, 96px);
+  --margem: 2.8vw;
+}
+
 .jogo {
   display: grid;
   grid-template-rows: max-content 1fr;
   height: 100vh;
   overflow-y: auto;
-  --barra: clamp(64px, 9.5vh, 96px);
   --painel: clamp(150px, 23vh, 220px);
   --altura: max(360px, calc(100vh - var(--barra) - var(--painel)));
   --personagem: min(46vw, calc(var(--altura) * 0.94));
-  --margem: 2.8vw;
   background: #10251e;
   color: #fff5df;
 }
@@ -24,22 +27,23 @@
   background: #10251e;
 }
 
-.jogo .barra {
+.jogo .barra, .introducao header {
   min-height: var(--barra);
   padding: 0 var(--margem);
   justify-content: space-between;
   border-bottom: 1px solid #637765;
 }
 
-.jogo .marca {
+.jogo .marca, .introducao .marca {
   color: inherit;
   text-decoration: none;
   font: clamp(22px, 2.3vw, 42px) Georgia, serif;
   letter-spacing: -0.04em;
 }
 
-.jogo .marca svg {
+.jogo .marca svg, .introducao .marca svg {
   width: 1em;
+  height: 32px;
   margin-right: 0.7vw;
 }
 
@@ -435,12 +439,80 @@
   color: #625b4b;
 }
 
-.jogo .resultado b {
+.jogo .resultado dd b {
   color: #237645;
 }
 
 .jogo .resultado .alerta {
   color: #ad3b19;
+}
+
+.jogo .fim-ciclo dl {
+  margin-bottom: 0.65em;
+}
+
+.jogo .convite-pergunta {
+  padding-top: 0.7em;
+  margin-bottom: 0.9em;
+  border-top: 1px solid #ddcfb3;
+  font: 1.05em/1.35 Georgia, serif;
+  color: #372719;
+}
+
+.jogo .convite-pergunta h2 {
+  color: #153c2e;
+  font-size: 1.18em;
+  margin-bottom: 0.2em;
+}
+
+.jogo .cabecalho-pergunta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1em;
+  color: #37624e;
+  font: bold 0.9em Arial, sans-serif;
+}
+
+.jogo .valor-pergunta {
+  color: #70480e;
+  font-size: 1em;
+}
+
+.jogo .valor-pergunta span {
+  color: #ac6806;
+  margin-right: 0.35em;
+}
+
+.jogo .pergunta-ciclo .opcoes {
+  grid-template-columns: 1fr;
+  padding: 0;
+  border: none;
+  gap: 0.45em;
+  margin: 0.9em 0 0.85em;
+}
+
+.jogo .pergunta-ciclo button {
+  border: 1px solid #ddcfb3;
+  padding: 0.46em 0.7em;
+  font-size: 0.94em;
+}
+
+.jogo .pergunta-ciclo h2 {
+  margin-top: 0.4em;
+  font-size: 1.25em;
+  line-height: 1.25;
+}
+
+.jogo #pergunta-ciclo {
+  max-width: 20em;
+}
+
+.jogo.em-pergunta .avancar:disabled {
+  background: #e9e3d4;
+  color: #605d51;
+  box-shadow: none;
+  opacity: 1;
 }
 
 .jogo .avancar {
@@ -500,10 +572,17 @@
 }
 
 @media (max-width: 900px) {
+  .jogo, .introducao {
+    --margem: 4vw;
+  }
+
+  .introducao {
+    --barra: 60px;
+  }
+
   .jogo {
     --altura: clamp(305px, calc(100vh - 340px), 810px);
     --personagem: min(58vw, calc(var(--altura) * 0.87));
-    --margem: 4vw;
     min-height: 100vh;
   }
 
@@ -518,7 +597,7 @@
     grid-column: 1 / 4;
   }
 
-  .jogo .marca svg {
+  .jogo .marca svg, .introducao .marca svg {
     margin-right: 8px;
   }
 
@@ -584,19 +663,19 @@
 
 /* Telemóveis na horizontal. */
 @media (min-width: 560px) and (max-width: 900px) and (max-height: 540px) {
-  .jogo.resumo .barra, .jogo.duas-opcoes .barra {
+  .jogo.resumo .barra, .jogo.painel-compacto .barra {
     display: flex;
     min-height: 54px;
     padding-block: 6px;
     gap: 4px;
   }
 
-  .jogo.resumo .marca, .jogo.duas-opcoes .marca {
+  .jogo.resumo .marca, .jogo.painel-compacto .marca {
     font-size: 18px;
   }
 
-  .jogo.resumo .indicador img, .jogo.resumo .nivel small, .jogo.duas-opcoes .indicador img,
-  .jogo.duas-opcoes .nivel small {
+  .jogo.resumo .indicador img, .jogo.resumo .nivel small, .jogo.painel-compacto .indicador img,
+  .jogo.painel-compacto .nivel small {
     display: none;
   }
 
@@ -605,7 +684,7 @@
     --personagem: 47vh;
   }
 
-  .jogo.resumo .calendario h1, .jogo.duas-opcoes .calendario h1 {
+  .jogo.resumo .calendario h1, .jogo.painel-compacto .calendario h1 {
     font-size: 30px;
   }
 }
@@ -617,11 +696,11 @@
     padding: 16px 0 6px;
   }
 
-  .jogo.duas-opcoes .tecnico {
+  .jogo.painel-compacto .tecnico {
     z-index: 1;
   }
 
-  .jogo .confirmado .tecnico, .jogo.duas-opcoes .tecnico {
+  .jogo .confirmado .tecnico, .jogo.painel-compacto .tecnico {
     right: -3vw;
   }
 
@@ -659,6 +738,13 @@
 
   .jogo .marca {
     grid-column: 1;
+  }
+
+  .introducao {
+    --barra: clamp(57px, 12vw, 59px);
+  }
+
+  .jogo .marca, .introducao .marca {
     font-size: clamp(18px, 5vw, 26px);
   }
 
@@ -722,11 +808,11 @@
 }
 
 @media (min-width: 560px) and (max-width: 640px) and (max-height: 540px) {
-  .jogo.resumo .indicador, .jogo.duas-opcoes .indicador {
+  .jogo.resumo .indicador, .jogo.painel-compacto .indicador {
     font-size: 14px;
   }
 
-  .jogo.resumo .indicador small, .jogo.duas-opcoes .indicador small {
+  .jogo.resumo .indicador small, .jogo.painel-compacto .indicador small {
     font-size: 12px;
   }
 
@@ -751,12 +837,12 @@
 }
 
 @media (min-width: 560px) and (max-width: 960px) and (max-height: 540px) {
-  .jogo.duas-opcoes .paisagem {
+  .jogo.painel-compacto .paisagem {
     min-height: 175px;
     --personagem: min(30vw, 95%);
   }
 
-  .jogo.duas-opcoes .balao {
+  .jogo.painel-compacto .balao {
     left: 39vw;
     top: 44%;
     width: 47vw;
@@ -764,7 +850,7 @@
     font-size: clamp(12px, 1.55vw, 14px);
   }
 
-  .jogo.duas-opcoes .decisao {
+  .jogo.painel-compacto .decisao {
     grid-template-columns: 1fr 22%;
     padding: 10px 2vw;
     min-height: 78px;
@@ -774,7 +860,7 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .jogo.duas-opcoes .confirmar {
+  .jogo.painel-compacto .confirmar {
     padding: 0.4em;
     font-size: clamp(14px, 2.1vw, 17px);
   }
@@ -855,8 +941,15 @@
 }
 
 @media (max-width: 380px) {
-  .jogo {
+  .jogo, .introducao {
     --margem: 3vw;
+  }
+
+  .introducao {
+    --barra: 51px;
+  }
+
+  .jogo {
     --altura: clamp(274px, calc(100vh - 456px), 440px);
   }
 
@@ -890,6 +983,144 @@
   }
 }
 
+@media (min-width: 560px) and (max-width: 960px) and (max-height: 540px) {
+  .jogo.tres-opcoes .opcoes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .jogo.tres-opcoes .opcoes button {
+    display: grid;
+    min-height: 80px;
+    grid-template-columns: auto 1fr;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 13px;
+  }
+
+  .jogo.tres-opcoes .opcoes b {
+    grid-row: 1 / 3;
+    margin: 0;
+  }
+
+  .jogo.tres-opcoes .opcoes span {
+    grid-column: 2;
+    margin: 0;
+    padding: 0;
+  }
+
+  .jogo.em-pergunta .confirmado {
+    padding-block: 6px;
+  }
+
+  .jogo.em-pergunta .balao {
+    width: 49vw;
+    padding: 0.65em;
+  }
+
+  .jogo .cabecalho-pergunta {
+    margin-top: 0.5em;
+  }
+
+  .jogo.em-pergunta .pergunta-ciclo h2 {
+    font-size: 1.15em;
+    line-height: 1.16;
+  }
+
+  .jogo.em-pergunta .opcoes button, .jogo.em-pergunta .avancar {
+    min-height: 35px;
+    padding-block: 0.25em;
+  }
+}
+
+@media (max-width: 960px) and (max-height: 600px) {
+  .jogo .fim-ciclo p {
+    font-size: 1.04em;
+    margin: 0.4em 0;
+    padding-bottom: 0.35em;
+  }
+
+  .jogo .fim-ciclo dl div {
+    padding-block: 0;
+  }
+
+  .jogo .fim-ciclo dl {
+    margin-bottom: 0.3em;
+  }
+
+  .jogo .fim-ciclo dt {
+    flex-direction: row;
+  }
+
+  .jogo .convite-pergunta {
+    font-size: 1em;
+    padding-top: 0.3em;
+    margin-bottom: 0.55em;
+    line-height: 1.2;
+  }
+
+  .jogo .convite-pergunta h2 {
+    font-size: 1.1em;
+  }
+}
+
+@media (min-width: 560px) and (max-height: 345px) {
+  .jogo.tres-opcoes .paisagem {
+    min-height: 155px;
+  }
+
+  .jogo.em-pergunta .pergunta-ciclo p, .jogo.em-pergunta .pergunta-ciclo h2 {
+    margin: 0.3em 0;
+    padding-bottom: 0.3em;
+  }
+
+  .jogo.em-pergunta .opcoes {
+    gap: 3px;
+    margin-top: 0;
+    margin-bottom: 0.5em;
+  }
+}
+
+@media (max-width: 559px) and (max-height: 640px) {
+  .jogo.em-pergunta .alternar {
+    margin-top: 0.35em;
+    padding-block: 0.3em;
+  }
+
+  .jogo.em-pergunta .confirmado {
+    padding-bottom: 10px;
+  }
+
+  .jogo.em-pergunta .opcoes button {
+    min-height: 36px;
+    padding-block: 0.25em;
+  }
+}
+
+@media (max-width: 559px) and (max-height: 700px) {
+  .jogo.em-pergunta .calendario {
+    top: 10px;
+  }
+
+  .jogo.em-pergunta .confirmado .calendario {
+    position: static;
+    justify-self: start;
+    align-self: start;
+    margin-bottom: 8px;
+  }
+
+  .jogo.em-pergunta .calendario, .jogo.em-pergunta .tecnico {
+    grid-area: 1 / 1;
+  }
+
+  .jogo.em-pergunta .cabecalho-pergunta {
+    margin-top: 0.5em;
+  }
+
+  .jogo.em-pergunta .opcoes {
+    margin: 0.35em 0;
+  }
+}
+
 /* Introdução */
 .introducao {
   display: grid;
@@ -907,21 +1138,10 @@
 }
 
 .introducao header {
-  justify-content: space-between;
-  padding: 0 2.8vw;
-  min-height: clamp(52px, 8.5vh, 96px);
   background: #10251e;
-  border-bottom: 1px solid #637765;
 }
 
-.introducao .marca {
-  font: clamp(18px, 2.3vw, 42px) Georgia, serif;
-  letter-spacing: -0.04em;
-  color: inherit;
-  text-decoration: none;
-}
-
-.introducao .marca svg, .introducao .nome svg {
+.introducao .nome svg {
   width: 1em;
   margin-right: 0.4em;
 }
@@ -1160,10 +1380,6 @@
 }
 
 @media (max-height: 480px) and (min-width: 560px) {
-  .introducao header {
-    min-height: 44px;
-  }
-
   .introducao main {
     padding: 6px 0;
   }
@@ -1183,7 +1399,7 @@
   }
 
   .introducao li {
-    padding-block: clamp(2px, calc(5vh - 14px), 7px);
+    padding-block: clamp(0px, calc(5vh - 16px), 7px);
   }
 
   .introducao .avancar {
