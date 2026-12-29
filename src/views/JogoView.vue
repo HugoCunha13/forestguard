@@ -3,7 +3,8 @@
   <div v-else class="jogo" :key="jogo.mesAtual" :class="{
     resumo: confirmada || entrada,
     'em-pergunta': jogo.perguntaAtual,
-    'painel-compacto': !confirmada && (jogo.opcoes.length === 2 || jogo.opcoes.length === 3),
+    'painel-compacto': !confirmada && jogo.opcoes.length >= 2,
+    'quatro-opcoes': jogo.opcoes.length === 4 && !confirmada,
     'tres-opcoes': jogo.opcoes.length === 3 && !confirmada,
     'duas-opcoes': jogo.opcoes.length === 2 && !confirmada
   }">

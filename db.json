@@ -15,8 +15,8 @@
     {
       "id": "limpar",
       "nome": "Limpar terrenos",
-      "custo": 350,
-      "risco": -20,
+      "custo": 250,
+      "risco": -15,
       "terreno": "limpo",
       "mensagem": "Limpámos o mato."
     },
@@ -45,8 +45,50 @@
       "nome": "Poupar orçamento",
       "custo": 0,
       "risco": 5,
-      "terreno": "mato-denso",
+      "crescimentoMato": 1,
       "mensagem": "Poupámos dinheiro, mas o mato cresceu."
+    },
+    {
+      "id": "prevenir",
+      "nome": "Reforçar a prevenção",
+      "custo": 350,
+      "risco": -25,
+      "terreno": "limpo",
+      "mensagem": "Retirámos a vegetação seca junto ao caminho."
+    },
+    {
+      "id": "naoIntervir",
+      "nome": "Não intervir",
+      "custo": 0,
+      "risco": 15,
+      "crescimentoMato": 2,
+      "mensagem": "Sem intervenção, o mato seco acumulou-se."
+    }
+  ],
+  "perguntas": [
+    {
+      "id": "Q01",
+      "texto": "Qual destas ações reduz de imediato o risco de incêndio?",
+      "opcoes": [
+        "Reforçar os meios de emergência",
+        "Limpar os terrenos",
+        "Plantar espécies autóctones"
+      ],
+      "respostaCorreta": 1,
+      "explicacao": "Ao limpar os terrenos, retiramos o mato que pode arder. Os meios de emergência ajudam a limitar os danos. A plantação só melhora a resiliência mais tarde.",
+      "xp": 10
+    },
+    {
+      "id": "Q02",
+      "texto": "Porque é que plantar espécies autóctones não melhora imediatamente a resiliência da floresta?",
+      "opcoes": [
+        "Porque é necessário limpar o terreno primeiro.",
+        "Porque as árvores precisam de tempo para crescer.",
+        "Porque é necessário reforçar os meios de emergência."
+      ],
+      "respostaCorreta": 1,
+      "explicacao": "As árvores precisam de tempo para crescer e fortalecer a floresta. No jogo, esse benefício traduz-se num aumento de até 20 pontos de resiliência em setembro.",
+      "xp": 10
     }
   ],
   "decisoes": [
@@ -59,7 +101,7 @@
       "estacao": "outono",
       "pergunta": "É outubro. Onde pretendes investir para preparar a floresta?",
       "opcoes": [
-        { "acaoId": "limpar" },
+        { "acaoId": "limpar", "custo": 350, "risco": -20 },
         { "acaoId": "plantar" },
         { "acaoId": "reforcar" },
         { "acaoId": "adiar" }
@@ -91,7 +133,7 @@
       "estacao": "outono",
       "pergunta": "Já reforçámos os meios de emergência. Qual é o próximo passo?",
       "opcoes": [
-        { "acaoId": "limpar", "custo": 250, "risco": -15, "proximaDecisaoId": "S04" },
+        { "acaoId": "limpar", "proximaDecisaoId": "S04" },
         { "acaoId": "plantar", "proximaDecisaoId": "S04" },
         { "acaoId": "poupar", "proximaDecisaoId": "S04" }
       ],
@@ -122,24 +164,11 @@
       "pergunta": "É janeiro. Limpamos o mato, plantamos ou poupamos?",
       "perguntaAposPlantacao": "As árvores estão a crescer. O que fazemos em janeiro?",
       "opcoes": [
-        { "acaoId": "limpar", "custo": 250, "risco": -15, "proximaDecisaoId": "S06" },
+        { "acaoId": "limpar", "proximaDecisaoId": "S06" },
         { "acaoId": "plantar", "proximaDecisaoId": "S06" },
         { "acaoId": "poupar", "proximaDecisaoId": "S06" }
       ],
-      "perguntas": [
-        {
-          "id": "Q01",
-          "texto": "Qual destas ações reduz de imediato o risco de incêndio?",
-          "opcoes": [
-            "Reforçar os meios de emergência",
-            "Limpar os terrenos",
-            "Plantar espécies autóctones"
-          ],
-          "respostaCorreta": 1,
-          "explicacao": "Ao limpar os terrenos, retiramos o mato que pode arder. Os meios de emergência ajudam a limitar os danos. A plantação só melhora a resiliência mais tarde.",
-          "xp": 10
-        }
-      ]
+      "perguntas": ["Q01"]
     },
     {
       "id": "S06",
@@ -158,11 +187,70 @@
     },
     {
       "id": "S07",
-      "titulo": "",
-      "personagem": "",
+      "titulo": "Recuperação da vegetação",
+      "personagem": "Técnico ambiental",
       "mes": 6,
       "ciclo": 2,
       "estacao": "primavera",
+      "pergunta": "Chegou a primavera. Plantamos árvores ou guardamos o dinheiro?",
+      "opcoes": [
+        { "acaoId": "plantar", "proximaDecisaoId": "S08" },
+        { "acaoId": "adiar", "proximaDecisaoId": "S08" }
+      ],
+      "perguntas": []
+    },
+    {
+      "id": "S08",
+      "titulo": "Preparação dos terrenos antes do calor",
+      "personagem": "Técnico ambiental",
+      "mes": 7,
+      "ciclo": 2,
+      "estacao": "primavera",
+      "pergunta": "O calor aproxima-se. Limpamos o mato ou poupamos?",
+      "perguntaAposPlantacao": "As árvores de março estão a crescer. Limpamos o mato antes do calor?",
+      "opcoes": [
+        { "acaoId": "limpar" },
+        { "acaoId": "poupar" }
+      ],
+      "perguntas": []
+    },
+    {
+      "id": "S09",
+      "titulo": "Alerta de incêndio",
+      "personagem": "Técnico ambiental",
+      "mes": 8,
+      "ciclo": 2,
+      "estacao": "calor",
+      "pergunta": "Alerta! Com o calor, o risco subiu 5 pontos. Como vamos agir?",
+      "opcoes": [
+        { "acaoId": "prevenir", "proximaDecisaoId": "S11" },
+        { "acaoId": "reforcar", "proximaDecisaoId": "S11" },
+        { "acaoId": "naoIntervir", "proximaDecisaoId": "S11" }
+      ],
+      "perguntas": ["Q02"]
+    },
+    {
+      "id": "S10",
+      "titulo": "Preparação para o verão",
+      "personagem": "Técnico ambiental",
+      "mes": 8,
+      "ciclo": 2,
+      "estacao": "calor",
+      "pergunta": "O calor fez o risco subir 5 pontos. Como preparamos o verão?",
+      "opcoes": [
+        { "acaoId": "reforcar", "proximaDecisaoId": "S11" },
+        { "acaoId": "plantar", "proximaDecisaoId": "S11" },
+        { "acaoId": "adiar", "nome": "Manter recursos", "proximaDecisaoId": "S11" }
+      ],
+      "perguntas": ["Q02"]
+    },
+    {
+      "id": "S11",
+      "titulo": "",
+      "personagem": "",
+      "mes": 9,
+      "ciclo": 3,
+      "estacao": "calor",
       "pergunta": "",
       "opcoes": [],
       "perguntas": []

@@ -6,6 +6,13 @@ const meses = [
   'Outubro', 'Novembro', 'Dezembro', 'Janeiro', 'Fevereiro', 'Março','Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro'
 ]
 
+const terrenos = ['limpo', 'mato-baixo', 'mato', 'mato-denso']
+
+function riscoAoEntrar(mes, risco) {
+  if (mes >= 8 && mes <= 11) return Math.min(100, risco + 5)
+  return risco
+}
+
 function pontos(valor) {
   return valor === 1 ? '1 ponto' : valor + ' pontos'
 }
@@ -28,6 +35,7 @@ export const useJogoStore = defineStore('jogo', {
     cicloAtual: 1,
     terreno: 'mato',
     acoes: [],
+    perguntas: [],
     decisoes: [],
     decisaoAtual: null,
     historicoDecisoes: [],
@@ -56,7 +64,8 @@ export const useJogoStore = defineStore('jogo', {
 
     perguntaAtual() {
       if (!this.escolhaConfirmada) return null
-      return this.decisaoAtual.perguntas[0]
+      const id = this.decisaoAtual.perguntas[0]
+      return this.perguntas.find(p => p.id === id) || null
     },
 
     respostaAtual() {
@@ -89,7 +98,10 @@ export const useJogoStore = defineStore('jogo', {
         fundo += '-jovens'
       }
 
-      if (this.recursosEmergencia > 30) 
+      if (this.historicoDecisoes.some(r => r.escolha.acaoId === 'prevenir')) {
+        fundo += '-prevencao'
+      }
+      if (this.recursosEmergencia > 30)
         fundo += '-emergencia'
       return `/fundos/${this.decisaoAtual.estacao}/${fundo}.webp`
     }
@@ -100,16 +112,19 @@ export const useJogoStore = defineStore('jogo', {
       if (this.decisaoAtual) return
 
       const acoes = await api.get(API_URL, 'acoes')
+      const perguntas = await api.get(API_URL, 'perguntas')
       const decisoes = await api.get(API_URL, 'decisoes')
       const inicial = decisoes.find(d => d.id === 'S01')
 
       if (!inicial || !inicial.opcoes.length || decisoes.some(d =>
-        d.opcoes.some(opcao => !acoes.find(a => a.id === opcao.acaoId))
+        d.opcoes.some(opcao => !acoes.find(a => a.id === opcao.acaoId)) ||
+        d.perguntas.some(id => !perguntas.find(p => p.id === id))
       )) {
         throw new Error('Decisões incompletas.')
       }
 
       this.acoes = acoes
+      this.perguntas = perguntas
       this.decisoes = decisoes
       this.decisaoAtual = inicial
     },
@@ -146,6 +161,8 @@ export const useJogoStore = defineStore('jogo', {
 
       if (this.mesAtual === 1) {
         escolhaRegistada.proximaDecisaoId = novaEmergencia >= 50 ? 'S03' : 'S02'
+      } else if (this.mesAtual === 7) {
+        escolhaRegistada.proximaDecisaoId = riscoAoEntrar(8, novoRisco) >= 40 ? 'S09' : 'S10'
       }
       this.historicoDecisoes.push({
         mes: this.mesAtual,
@@ -163,6 +180,10 @@ export const useJogoStore = defineStore('jogo', {
       this.riscoIncendio = novoRisco
       this.recursosEmergencia = novaEmergencia
       if (escolha.terreno) this.terreno = escolha.terreno
+      if (escolha.crescimentoMato) {
+        const indice = terrenos.indexOf(this.terreno) + escolha.crescimentoMato
+        this.terreno = terrenos[Math.min(indice, terrenos.length - 1)]
+      }
     },
 
     registarResposta(indice) {
@@ -178,10 +199,12 @@ export const useJogoStore = defineStore('jogo', {
       const seguinte = this.proximaDecisao
       if (!seguinte || (this.perguntaAtual && !this.respostaAtual)) return
 
+      this.riscoIncendio = riscoAoEntrar(seguinte.mes, this.riscoIncendio)
       this.decisaoAtual = seguinte
       this.mesAtual = seguinte.mes
       this.cicloAtual = seguinte.ciclo
       if (this.cicloAtual === 2) this.nivelAtual = 'Gestor'
+      if (this.cicloAtual === 3) this.nivelAtual = 'Estratega'
     }
   }
 })
