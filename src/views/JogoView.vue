@@ -2,6 +2,8 @@
   <IntroducaoJogo v-if="mostrarIntroducao" @comecar="carregarJogo" />
   <div v-else class="jogo" :key="jogo.mesAtual" :class="{
     resumo: confirmada || entrada,
+    'em-pergunta': jogo.perguntaAtual,
+    'painel-compacto': !confirmada && (jogo.opcoes.length === 2 || jogo.opcoes.length === 3),
     'tres-opcoes': jogo.opcoes.length === 3 && !confirmada,
     'duas-opcoes': jogo.opcoes.length === 2 && !confirmada
   }">
@@ -54,7 +56,7 @@
             <span v-for="mes in 11" :key="mes" :class="{ ativo: mes <= jogo.mesAtual }"></span>
           </div>
           <button v-if="confirmada" class="alternar" :aria-expanded="mostrarResultado" @click="alternarResultado">
-            {{ mostrarResultado ? 'Ver floresta' : 'Ver resultado' }}
+            {{ textoAlternar }}
           </button>
         </div>
 
@@ -66,14 +68,37 @@
               <svg viewBox="0 0 24 24" fill="#ff914c" aria-hidden="true"><path d="M2 22v-3h3v-4H3v-5h3V7h5V5h6V3h5v9h-2v4h-3v2h-7v-2h2v-3h3v-3h2V8h-3v2h-3v2H9v2H7v5H5v3Z" /></svg>
               {{ decisao.personagem }}
             </strong>
-            <small v-if="confirmada" class="estado-decisao">
+            <small v-if="emPergunta" class="estado-decisao">Fim do ciclo 0{{ jogo.cicloAtual }}</small>
+            <small v-else-if="confirmada" class="estado-decisao">
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <circle cx="10" cy="10" r="10" fill="currentColor" />
                 <path d="m5 10 3.5 3.5L15 7" stroke="#fff5df" stroke-width="2.4" />
               </svg>
               Decisão confirmada
             </small>
-            <div v-if="confirmada" class="resultado" role="status">
+            <div v-if="emPergunta" class="resultado pergunta-ciclo">
+              <template v-if="jogo.respostaAtual">
+                <h2 v-if="jogo.respostaAtual.correta" role="status">Acertaste! Ganhaste {{ jogo.perguntaAtual.xp }} XP.</h2>
+                <h2 v-else role="status">
+                  A resposta certa é {{ letras[jogo.perguntaAtual.respostaCorreta] }} — {{ jogo.perguntaAtual.opcoes[jogo.perguntaAtual.respostaCorreta] }}.
+                </h2>
+                <p>{{ jogo.perguntaAtual.explicacao }}</p>
+              </template>
+              <template v-else>
+                <div class="cabecalho-pergunta">
+                  Pergunta de compreensão
+                  <small class="valor-pergunta"><span aria-hidden="true">★</span> {{ jogo.perguntaAtual.xp }} XP</small>
+                </div>
+                <h2 id="pergunta-ciclo">{{ jogo.perguntaAtual.texto }}</h2>
+                <div class="opcoes" role="group" aria-labelledby="pergunta-ciclo">
+                  <button v-for="(opcao, indice) in jogo.perguntaAtual.opcoes" :key="indice"
+                    :aria-pressed="indiceResposta === indice" @click="indiceResposta = indice">
+                    <b>{{ letras[indice] }}</b>{{ opcao }}
+                  </button>
+                </div>
+              </template>
+            </div>
+            <div v-else-if="confirmada" class="resultado" :class="{ 'fim-ciclo': jogo.perguntaAtual }" role="status">
               <p>{{ fala }}</p>
 
               <dl>
@@ -85,9 +110,10 @@
                   <dt><img src="/icones/orcamento.svg" alt="" />Saldo</dt>
                   <dd>{{ jogo.orcamento }} €</dd>
                 </div>
-                <div v-if="confirmada.resilienciaEmSetembro">
+                <div v-if="plantacaoConfirmada">
                   <dt><img src="/icones/resiliencia.svg" alt="" />Resiliência</dt>
-                  <dd>+{{ ganhoPrevisto }} pts <span>em setembro</span></dd>
+                  <dd v-if="confirmada.resilienciaEmSetembro">+{{ confirmada.resilienciaEmSetembro }} pts <span>em setembro</span></dd>
+                  <dd v-else>100 / 100 <span>em setembro</span></dd>
                 </div>
                 <div v-else-if="confirmada.emergencia">
                   <dt><img src="/icones/emergencia.svg" alt="" />Emergência</dt>
@@ -102,11 +128,16 @@
                   </dd>
                 </div>
               </dl>
+              <div v-if="jogo.perguntaAtual" class="convite-pergunta">
+                <h2>Chegámos ao fim do {{ jogo.cicloAtual }}.º ciclo!</h2>
+                Tenho uma pergunta para ver se percebeste como as tuas escolhas afetam a floresta.
+              </div>
             </div>
             <h2 v-else aria-live="polite">{{ fala }}</h2>
 
-            <button v-if="confirmada && jogo.proximaDecisao" class="confirmar avancar" @click="avancarMes">
-              Avançar para {{ jogo.proximoMes.toLowerCase() }}
+            <button v-if="confirmada && jogo.proximaDecisao" class="confirmar avancar"
+              :disabled="emPergunta && !jogo.respostaAtual && indiceResposta === null" @click="continuar">
+              {{ textoAvancar }}
               <svg viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M1 10h28M21 2l8 8-8 8" />
               </svg>
@@ -150,6 +181,8 @@ export default {
       mostrarIntroducao: !jogo.decisaoAtual,
       escolha: null,
       mostrarResultado: true,
+      mostrarPergunta: false,
+      indiceResposta: null,
       letras: ['A', 'B', 'C', 'D'],
       erro: ''
     }
@@ -164,6 +197,23 @@ export default {
       return this.jogo.escolhaConfirmada
     },
 
+    emPergunta() {
+      return this.mostrarPergunta || this.jogo.respostaAtual
+    },
+
+    textoAlternar() {
+      if (this.mostrarResultado) return 'Ver floresta'
+      if (this.mostrarPergunta && !this.jogo.respostaAtual) return 'Voltar à pergunta'
+      return 'Ver resultado'
+    },
+
+    textoAvancar() {
+      if (this.jogo.perguntaAtual && !this.jogo.respostaAtual) {
+        return this.mostrarPergunta ? 'Confirmar resposta' : 'Responder à pergunta'
+      }
+      return 'Avançar para ' + this.jogo.proximoMes.toLowerCase()
+    },
+
     entrada() {
       return this.decisao && !this.jogo.opcoes.length
     },
@@ -174,7 +224,9 @@ export default {
     },
 
     fala() {
-      if (this.plantacaoConfirmada) return this.plantacaoConfirmada.mensagem
+      if (this.plantacaoConfirmada && this.confirmada.resilienciaEmSetembro) {
+        return this.plantacaoConfirmada.mensagem
+      }
       if (this.confirmada) return this.confirmada.mensagem
 
       const plantouNoMesAnterior = this.jogo.historicoDecisoes.some(r =>
@@ -186,17 +238,6 @@ export default {
       }
 
       return this.decisao.pergunta
-    },
-    ganhoPrevisto() {
-      if (!this.confirmada) return 0
-
-      const pendentes = this.jogo.historicoDecisoes
-        .filter(r => r.mes < this.jogo.mesAtual)
-        .reduce((total, r) => total + (r.escolha.resilienciaEmSetembro || 0), 0)
-
-      const margem = Math.max(0, 100 - this.jogo.resilienciaEcologica - pendentes)
-
-      return Math.min(this.confirmada.resilienciaEmSetembro || 0, margem)
     }
   },
 
@@ -220,9 +261,16 @@ export default {
       this.mostrarResultado = !this.mostrarResultado
     },
 
-    avancarMes() {
+    continuar() {
       if (!this.mostrarResultado) return
+      if (this.jogo.perguntaAtual && !this.jogo.respostaAtual) {
+        if (this.mostrarPergunta) this.jogo.registarResposta(this.indiceResposta)
+        else this.mostrarPergunta = true
+        return
+      }
       this.jogo.avancarMes()
+      this.mostrarPergunta = false
+      this.indiceResposta = null
       this.escolha = null
     }
   }

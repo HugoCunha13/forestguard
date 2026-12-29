@@ -45,6 +45,7 @@
       "nome": "Poupar orçamento",
       "custo": 0,
       "risco": 5,
+      "terreno": "mato-denso",
       "mensagem": "Poupámos dinheiro, mas o mato cresceu."
     }
   ],
@@ -92,7 +93,7 @@
       "opcoes": [
         { "acaoId": "limpar", "custo": 250, "risco": -15, "proximaDecisaoId": "S04" },
         { "acaoId": "plantar", "proximaDecisaoId": "S04" },
-        { "acaoId": "poupar", "terreno": "mato-denso", "proximaDecisaoId": "S04" }
+        { "acaoId": "poupar", "proximaDecisaoId": "S04" }
       ],
       "perguntas": []
     },
@@ -113,11 +114,55 @@
     },
     {
       "id": "S05",
-      "titulo": "",
-      "personagem": "",
+      "titulo": "Gestão da floresta",
+      "personagem": "Técnico ambiental",
       "mes": 4,
       "ciclo": 1,
       "estacao": "inverno",
+      "pergunta": "É janeiro. Limpamos o mato, plantamos ou poupamos?",
+      "perguntaAposPlantacao": "As árvores estão a crescer. O que fazemos em janeiro?",
+      "opcoes": [
+        { "acaoId": "limpar", "custo": 250, "risco": -15, "proximaDecisaoId": "S06" },
+        { "acaoId": "plantar", "proximaDecisaoId": "S06" },
+        { "acaoId": "poupar", "proximaDecisaoId": "S06" }
+      ],
+      "perguntas": [
+        {
+          "id": "Q01",
+          "texto": "Qual destas ações reduz de imediato o risco de incêndio?",
+          "opcoes": [
+            "Reforçar os meios de emergência",
+            "Limpar os terrenos",
+            "Plantar espécies autóctones"
+          ],
+          "respostaCorreta": 1,
+          "explicacao": "Ao limpar os terrenos, retiramos o mato que pode arder. Os meios de emergência ajudam a limitar os danos. A plantação só melhora a resiliência mais tarde.",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "titulo": "Planeamento dos investimentos",
+      "personagem": "Técnico ambiental",
+      "mes": 5,
+      "ciclo": 2,
+      "estacao": "inverno",
+      "pergunta": "Já és Gestor! Reforçamos os meios de emergência ou guardamos o dinheiro?",
+      "perguntaAposPlantacao": "Já és Gestor! As árvores estão a crescer. Como vais gerir o orçamento?",
+      "opcoes": [
+        { "acaoId": "reforcar", "proximaDecisaoId": "S07" },
+        { "acaoId": "adiar", "nome": "Guardar orçamento", "proximaDecisaoId": "S07" }
+      ],
+      "perguntas": []
+    },
+    {
+      "id": "S07",
+      "titulo": "",
+      "personagem": "",
+      "mes": 6,
+      "ciclo": 2,
+      "estacao": "primavera",
       "pergunta": "",
       "opcoes": [],
       "perguntas": []
