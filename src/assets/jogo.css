@@ -1,7 +1,10 @@
-/* Jogo */
 .jogo, .introducao {
   --barra: clamp(64px, 9.5vh, 96px);
   --margem: 2.8vw;
+  --contorno-balao: 0 -3px #112e24, 0 3px #112e24, -3px 0 #112e24, 3px 0 #112e24, inset 0 -3px #e6d5aa;
+  --ponta-balao: 0 -5px #fff5df, -5px 0 #fff5df, 5px 0 #fff5df,
+    0 -10px #112e24, -5px -5px #112e24, 5px -5px #112e24,
+    -10px 0 #112e24, 10px 0 #112e24;
 }
 
 .jogo {
@@ -170,6 +173,9 @@
   left: 1.6em;
   top: -0.73em;
   padding: 0.52em 0.9em;
+}
+
+.jogo .balao strong, .introducao .nome {
   background: #153c2e;
   color: #fff6df;
   border-radius: 4px;
@@ -344,35 +350,36 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  background: #fff9ec;
-  border: 2px solid #e6d5aa;
-  border-radius: 1em;
-  box-shadow: inset 0 -3px #f4e7ca;
 }
 
-.jogo .confirmado .balao::before {
+.jogo .confirmado .balao, .introducao .balao {
+  border: 2px solid transparent;
+}
+
+.jogo .confirmado .balao::before, .introducao .balao::before {
   content: "";
   position: absolute;
-  top: 26%;
-  left: 100%;
-  border: solid transparent;
-  border-width: 1.45em 0 0.25em 3.2em;
-  border-left-color: #fff9ec;
+  z-index: -1;
+  top: -2px;
+  left: -2px;
+  width: calc(115% + 4px);
+  height: calc(100% + 4px);
+  background: url('/personagens/balao.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
 }
 
 .jogo .confirmado .balao strong, .jogo .estado-decisao {
   display: flex;
   align-items: center;
   padding: 0.42em 0.78em;
-  border-radius: 2em;
 }
 
 .jogo .confirmado .balao strong {
   position: static;
-  box-shadow: none;
 }
 
 .jogo .estado-decisao {
+  border-radius: 2em;
   color: #21573d;
   background: #e2f6e5;
   border: 1px solid #a2cbb0;
@@ -661,7 +668,6 @@
   }
 }
 
-/* Telemóveis na horizontal. */
 @media (min-width: 560px) and (max-width: 900px) and (max-height: 540px) {
   .jogo.resumo .barra, .jogo.painel-compacto .barra {
     display: flex;
@@ -819,7 +825,7 @@
   .jogo .confirmado .balao {
     width: 48vw;
     margin-right: 14vw;
-    padding: 0.55em;
+    padding: 0.55em 0.55em 1.1em;
   }
 
   .jogo .resultado p {
@@ -866,6 +872,113 @@
   }
 }
 
+@media (min-width: 901px) and (max-height: 869px) {
+  .jogo.quatro-opcoes .decisao {
+    font-size: clamp(14px, min(1.25vw, 2.5vh), 23px);
+  }
+}
+
+@media (orientation: landscape) and (max-width: 900px) and (max-height: 640px),
+       (orientation: landscape) and (max-height: 574px) {
+  .jogo.quatro-opcoes .paisagem {
+    min-height: 106px;
+    --personagem: min(30vw, 95%);
+  }
+
+  .jogo.quatro-opcoes .tecnico {
+    right: -1vw;
+    z-index: 1;
+  }
+
+  .jogo.quatro-opcoes .balao {
+    left: 39vw;
+    top: 47%;
+    width: 47vw;
+    padding: 1.7em 9vw 1em 1.3em;
+    font-size: clamp(12px, 1.55vw, 14px);
+  }
+
+  .jogo.quatro-opcoes .balao h2 {
+    font-size: clamp(16px, min(2.7vw, 5.7vh), 20px);
+  }
+
+  .jogo.quatro-opcoes .decisao {
+    grid-template-columns: 1fr 22%;
+    padding: 7px 2vw;
+    min-height: 78px;
+    gap: 1.5vw;
+  }
+
+  .jogo.quatro-opcoes .opcoes {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .jogo.quatro-opcoes .opcoes button {
+    min-height: 44px;
+    padding: 0.25em 0.4em;
+    font-size: clamp(12px, 2vw, 14px);
+  }
+
+  .jogo.quatro-opcoes .confirmar {
+    padding: 0.4em;
+    font-size: clamp(14px, 2.1vw, 17px);
+  }
+}
+
+@media (orientation: landscape) and (max-width: 559px) {
+  .jogo.quatro-opcoes .barra {
+    display: flex;
+    min-height: 46px;
+    padding: 4px 1vw;
+    gap: 2px;
+  }
+
+  .jogo.quatro-opcoes .marca {
+    font-size: 3vw;
+  }
+
+  .jogo.quatro-opcoes .indicador {
+    font-size: min(3vw, 13px);
+  }
+
+  .jogo.quatro-opcoes .indicador small {
+    font-size: min(2.5vw, 11px);
+  }
+
+  .jogo.quatro-opcoes .indicador img, .jogo.quatro-opcoes .confirmar svg {
+    display: none;
+  }
+
+  .jogo.quatro-opcoes .calendario small {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .jogo.quatro-opcoes .calendario h1 {
+    font-size: 6vw;
+  }
+
+  .jogo.quatro-opcoes .progresso span {
+    width: 2vw;
+    margin-right: 0.6vw;
+  }
+
+  .jogo.quatro-opcoes .opcoes b {
+    margin-right: 0.3em;
+    padding: 0.3em;
+  }
+
+  .jogo.quatro-opcoes .balao strong {
+    left: 3vw;
+    padding-inline: 0.6em;
+  }
+
+  .jogo.quatro-opcoes .balao h2 {
+    font-size: min(3vw, 14px);
+  }
+}
+
 @media (max-width: 900px) and (orientation: portrait) {
   .jogo.duas-opcoes .paisagem {
     min-height: 235px;
@@ -892,16 +1005,21 @@
 
   .jogo .confirmado .balao {
     width: 100%;
+    background: #fff5df;
+    border-color: #fff5df;
+    box-shadow: var(--contorno-balao);
     margin: 0;
     padding: 0.9em;
   }
 
   .jogo .confirmado .balao::before {
     left: auto;
-    top: -1em;
+    top: -7px;
     right: 16%;
-    border-width: 0 0.9em 1em;
-    border-color: transparent transparent #fff9ec;
+    width: 5px;
+    height: 5px;
+    background: #fff5df;
+    box-shadow: var(--ponta-balao);
   }
 
   .jogo .resultado p {
@@ -1009,12 +1127,12 @@
   }
 
   .jogo.em-pergunta .confirmado {
-    padding-block: 6px;
+    padding-block: 3px;
   }
 
   .jogo.em-pergunta .balao {
     width: 49vw;
-    padding: 0.65em;
+    padding: 0.65em 0.65em 1.1em;
   }
 
   .jogo .cabecalho-pergunta {
@@ -1070,13 +1188,45 @@
 
   .jogo.em-pergunta .pergunta-ciclo p, .jogo.em-pergunta .pergunta-ciclo h2 {
     margin: 0.3em 0;
+    padding-bottom: 0;
+  }
+
+  .jogo.em-pergunta .pergunta-ciclo p {
     padding-bottom: 0.3em;
   }
 
   .jogo.em-pergunta .opcoes {
     gap: 3px;
     margin-top: 0;
-    margin-bottom: 0.5em;
+    margin-bottom: 0.35em;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 960px) and (max-height: 389px) {
+  .jogo.em-pergunta .confirmado {
+    min-height: 154px;
+  }
+
+  .jogo .pergunta-ciclo .cabecalho-pergunta {
+    margin-top: 0.25em;
+  }
+
+  .jogo #pergunta-ciclo {
+    max-width: none;
+    font-size: clamp(12px, 3.8vh, 14px);
+    line-height: 1.1;
+    margin: 0.2em 0;
+  }
+
+  .jogo.em-pergunta .pergunta-ciclo .opcoes {
+    margin: 0.2em 0 0.35em;
+    gap: 3px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 960px) and (max-height: 329px) {
+  .jogo.em-pergunta .confirmado .balao {
+    padding-block: 0.3em 0.75em;
   }
 }
 
@@ -1121,7 +1271,6 @@
   }
 }
 
-/* Introdução */
 .introducao {
   display: grid;
   grid-template-rows: auto 1fr;
@@ -1233,28 +1382,12 @@
   padding: 0.95em 1.25em 1.3em;
   color: #372719;
   font: clamp(14px, 1.55vw, 3.15vh) Georgia, serif;
-  background: #fff9ec;
-  border: 2px solid #e6d5aa;
-  border-radius: 1.3em;
   filter: drop-shadow(0 5px 6px #0e221a55);
-}
-
-.introducao .balao::before {
-  content: "";
-  position: absolute;
-  top: clamp(12%, calc(50% + 46vh - 26vw), 70%);
-  left: 100%;
-  border: solid transparent;
-  border-width: 1.45em 0 0.25em 2.7em;
-  border-left-color: #fff9ec;
 }
 
 .introducao .nome {
   width: fit-content;
   font: bold 1em Arial, sans-serif;
-  color: #fff6df;
-  background: #153c2e;
-  border-radius: 2em;
   padding: 0.42em 0.78em;
 }
 
@@ -1336,10 +1469,6 @@
   .introducao main {
     padding-top: 20vh;
   }
-
-  .introducao .balao::before {
-    top: clamp(30%, calc(50% + 39vh - 26vw), 70%);
-  }
 }
 
 @media (max-width: 1000px), (min-aspect-ratio: 5/2) {
@@ -1387,7 +1516,7 @@
   .introducao .balao {
     width: 50vw;
     margin-left: 27vw;
-    padding: 0.6em 0.9em 0.8em;
+    padding: 0.6em 0.9em 1.1em;
   }
 
   .introducao h1 {
@@ -1398,6 +1527,10 @@
     font-size: 1.5vw;
   }
 
+  .introducao ul {
+    margin-top: 5px;
+  }
+
   .introducao li {
     padding-block: clamp(0px, calc(5vh - 16px), 7px);
   }
@@ -1405,6 +1538,16 @@
   .introducao .avancar {
     font-size: 1.15em;
     margin-top: 0.4em;
+  }
+}
+
+@media (min-width: 560px) and (max-height: 345px) {
+  .introducao .balao {
+    font-size: 12px;
+  }
+
+  .introducao li {
+    padding-block: 2px;
   }
 }
 
@@ -1445,6 +1588,9 @@
 
   .introducao .balao {
     width: 100%;
+    background: #fff5df;
+    border-color: #fff5df;
+    box-shadow: var(--contorno-balao);
     margin: 0;
     padding: 1em;
     font-size: clamp(14px, 3.9vw, 21px);
@@ -1452,10 +1598,12 @@
 
   .introducao .balao::before {
     left: auto;
-    top: -1em;
+    top: -7px;
     right: 12%;
-    border-width: 0 0.9em 1em;
-    border-color: transparent transparent #fff9ec;
+    width: 5px;
+    height: 5px;
+    background: #fff5df;
+    box-shadow: var(--ponta-balao);
   }
 
   .introducao .periodo span {
