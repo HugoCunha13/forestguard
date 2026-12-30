@@ -66,7 +66,7 @@
           <img class="tecnico" src="/personagens/tecnico.webp" alt="" />
           <div class="balao">
             <img v-if="!confirmada" src="/personagens/balao.webp" alt="" />
-            <strong>
+            <strong :class="{ 'etiqueta-compacta': decisao.mes === 2 && fala === decisao.perguntaAposPlantacao }">
               <svg viewBox="0 0 24 24" fill="#ff914c" aria-hidden="true"><path d="M2 22v-3h3v-4H3v-5h3V7h5V5h6V3h5v9h-2v4h-3v2h-7v-2h2v-3h3v-3h2V8h-3v2h-3v2H9v2H7v5H5v3Z" /></svg>
               {{ decisao.personagem }}
             </strong>
@@ -80,9 +80,9 @@
             </small>
             <div v-if="emPergunta" class="resultado pergunta-ciclo">
               <template v-if="jogo.respostaAtual">
-                <h2 v-if="jogo.respostaAtual.correta" role="status">Acertaste! Ganhaste {{ jogo.perguntaAtual.xp }} XP.</h2>
+                <h2 v-if="jogo.respostaAtual.correta" role="status">É isso mesmo! Ganhaste {{ jogo.perguntaAtual.xp }} XP.</h2>
                 <h2 v-else role="status">
-                  A resposta certa é {{ letras[jogo.perguntaAtual.respostaCorreta] }} — {{ jogo.perguntaAtual.opcoes[jogo.perguntaAtual.respostaCorreta] }}.
+                  Era a opção {{ letras[jogo.perguntaAtual.respostaCorreta] }} — {{ jogo.perguntaAtual.opcoes[jogo.perguntaAtual.respostaCorreta] }}.
                 </h2>
                 <p>{{ jogo.perguntaAtual.explicacao }}</p>
               </template>
@@ -131,8 +131,8 @@
                 </div>
               </dl>
               <div v-if="jogo.perguntaAtual" class="convite-pergunta">
-                <h2>Chegámos ao fim do {{ jogo.cicloAtual }}.º ciclo!</h2>
-                Tenho uma pergunta para ver se percebeste como as tuas escolhas afetam a floresta.
+                <h2>E assim fechamos o {{ jogo.cicloAtual }}.º ciclo!</h2>
+                Deixa-me fazer-te uma pergunta sobre as escolhas que fizemos.
               </div>
             </div>
             <h2 v-else aria-live="polite">{{ fala }}</h2>

@@ -25,24 +25,22 @@
         </div>
       </div>
 
-      <img class="tecnico" src="/personagens/tecnico.webp" alt="" />
+      <img class="tecnico" src="/personagens/proprietario.webp" alt="" />
       <section class="balao">
         <strong class="nome">
           <svg viewBox="0 0 24 24" fill="#ff914c" aria-hidden="true">
             <path d="M2 22v-3h3v-4H3v-5h3V7h5V5h6V3h5v9h-2v4h-3v2h-7v-2h2v-3h3v-3h2V8h-3v2h-3v2H9v2H7v5H5v3Z" />
           </svg>
-          Técnico ambiental
+          Proprietário florestal
         </strong>
 
         <div aria-live="polite">
           <p v-if="passo === 1">
-            Bem-vindo à Serra do Vale! A partir de hoje, és responsável pela gestão desta floresta.
-            Vou acompanhar-te ao longo dos próximos meses.
+            Bem-vindo à Serra do Vale! Vou confiar-te a gestão da minha floresta. Cuida bem dela para que toda a aldeia possa passar um verão descansado.
           </p>
           <template v-else-if="passo === 2">
             <p>
-              Tens <b>1 800 €</b> e <b>onze meses</b> para preparar a floresta.
-              Em setembro, um incêndio vai pôr à prova todas as decisões que tomares.
+              Vou deixar-te <b>1 800 €</b> para os próximos <b>onze meses</b>. Usa-os para proteger a serra dos incêndios. O meu técnico ambiental vai ajudar-te a decidir onde investir.
             </p>
             <div class="periodo">
               Outubro
@@ -50,15 +48,17 @@
                 <path d="M1 10h76M69 2l8 8-8 8" />
               </svg>
               Agosto
-              <span><img src="/icones/risco.svg" alt="" />Setembro</span>
             </div>
           </template>
-          <ul v-else>
-            <li v-for="item in indicadores" :key="item.nome">
-              <img :src="item.icone" alt="" />
-              <div><b>{{ item.nome }}</b>{{ item.descricao }}</div>
-            </li>
-          </ul>
+          <template v-else>
+            <h2>Os teus indicadores:</h2>
+            <ul>
+              <li v-for="item in indicadores" :key="item.nome">
+                <img :src="item.icone" alt="" />
+                <div><b>{{ item.nome }}</b>{{ item.descricao }}</div>
+              </li>
+            </ul>
+          </template>
         </div>
 
         <button class="avancar" @click="avancar">
@@ -82,7 +82,7 @@ export default {
       passo: 1,
       titulos: ['Boas-vindas', 'A tua missão', 'Indicadores'],
       indicadores: [
-        { nome: 'Orçamento', descricao: 'Dinheiro disponível para investir.', icone: '/icones/orcamento.svg' },
+        { nome: 'Orçamento', descricao: 'Dinheiro disponível para investires.', icone: '/icones/orcamento.svg' },
         { nome: 'Risco', descricao: 'Nível de perigo de incêndio na floresta.', icone: '/icones/risco.svg' },
         { nome: 'Resiliência', descricao: 'Capacidade de recuperação da floresta.', icone: '/icones/resiliencia.svg' },
         { nome: 'Emergência', descricao: 'Capacidade de resposta ao incêndio.', icone: '/icones/emergencia.svg' }

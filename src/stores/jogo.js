@@ -18,8 +18,8 @@ function pontos(valor) {
 }
 
 function descreverAlteracao(indicador, diferenca) {
-  if (diferenca > 0) return indicador + ' aumentou ' + pontos(diferenca) + '.'
-  if (diferenca < 0) return indicador + ' diminuiu ' + pontos(-diferenca) + '.'
+  if (diferenca > 0) return indicador + ' subiu ' + pontos(diferenca) + '.'
+  if (diferenca < 0) return indicador + ' desceu ' + pontos(-diferenca) + '.'
   return indicador + ' ficou igual.'
 }
 
@@ -153,7 +153,7 @@ export const useJogoStore = defineStore('jogo', {
         mensagem += ' ' + descreverAlteracao('O risco de incêndio', novoRisco - this.riscoIncendio)
       }
       if (escolha.emergencia) {
-        mensagem += ' ' + descreverAlteracao('A capacidade de resposta', novaEmergencia - this.recursosEmergencia)
+        mensagem += ' ' + descreverAlteracao('A nossa capacidade de resposta', novaEmergencia - this.recursosEmergencia)
       }
       const escolhaRegistada = { ...escolha, mensagem }
       if (escolha.resilienciaEmSetembro) {
@@ -163,7 +163,7 @@ export const useJogoStore = defineStore('jogo', {
         if (ganho > 0) {
           escolhaRegistada.mensagem += ' Em setembro, a resiliência vai aumentar ' + pontos(ganho) + '.'
         } else {
-          escolhaRegistada.mensagem = 'Plantámos mais árvores. As plantações anteriores já garantem a resiliência máxima em setembro.'
+          escolhaRegistada.mensagem = 'Já plantámos mais umas árvores! Em setembro, a resiliência chega aos 100 pontos.'
         }
       }
 
