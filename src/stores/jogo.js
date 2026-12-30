@@ -83,10 +83,20 @@ export const useJogoStore = defineStore('jogo', {
       )
     },
 
+    resilienciaPendente() {
+      return this.historicoDecisoes.reduce((total, r) =>
+        total + (r.escolha.resilienciaEmSetembro || 0), 0)
+    },
+
     fundoAtual() {
       if (!this.decisaoAtual) return ''
 
+      if (this.decisaoAtual.estacao === 'setembro') return '/fundos/setembro/incendio.webp'
+
       let fundo = this.terreno
+      if (this.escolhaConfirmada && this.escolhaConfirmada.acaoId === 'limparParcial') {
+        fundo = this.terreno === 'limpo' ? 'limpo-parcial' : 'mato-baixo-parcial'
+      }
       const plantouAntes = this.historicoDecisoes.some(r =>
         r.mes < this.mesAtual && r.escolha.acaoId === 'plantar'
       )
@@ -147,9 +157,7 @@ export const useJogoStore = defineStore('jogo', {
       }
       const escolhaRegistada = { ...escolha, mensagem }
       if (escolha.resilienciaEmSetembro) {
-        const pendentes = this.historicoDecisoes.reduce((total, r) =>
-          total + (r.escolha.resilienciaEmSetembro || 0), 0)
-        const margem = Math.max(0, 100 - this.resilienciaEcologica - pendentes)
+        const margem = Math.max(0, 100 - this.resilienciaEcologica - this.resilienciaPendente)
         const ganho = Math.min(escolha.resilienciaEmSetembro, margem)
         escolhaRegistada.resilienciaEmSetembro = ganho
         if (ganho > 0) {
@@ -200,6 +208,9 @@ export const useJogoStore = defineStore('jogo', {
       if (!seguinte || (this.perguntaAtual && !this.respostaAtual)) return
 
       this.riscoIncendio = riscoAoEntrar(seguinte.mes, this.riscoIncendio)
+      if (seguinte.mes === 12) {
+        this.resilienciaEcologica = Math.min(100, this.resilienciaEcologica + this.resilienciaPendente)
+      }
       this.decisaoAtual = seguinte
       this.mesAtual = seguinte.mes
       this.cicloAtual = seguinte.ciclo

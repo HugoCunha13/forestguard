@@ -63,6 +63,13 @@
       "risco": 15,
       "crescimentoMato": 2,
       "mensagem": "Sem intervenção, o mato seco acumulou-se."
+    },
+    {
+      "id": "limparParcial",
+      "nome": "Limpar parte do terreno",
+      "custo": 250,
+      "risco": -5,
+      "mensagem": "Só houve tempo para limpar parte do terreno."
     }
   ],
   "perguntas": [
@@ -88,6 +95,18 @@
       ],
       "respostaCorreta": 1,
       "explicacao": "As árvores precisam de tempo para crescer e fortalecer a floresta. No jogo, esse benefício traduz-se num aumento de até 20 pontos de resiliência em setembro.",
+      "xp": 10
+    },
+    {
+      "id": "Q03",
+      "texto": "Porque é importante reforçar os meios de emergência, mesmo que o risco de incêndio não diminua?",
+      "opcoes": [
+        "Permitem combater o incêndio e reduzir os danos",
+        "Impedem o crescimento da vegetação seca",
+        "Aumentam a resistência das árvores ao fogo"
+      ],
+      "respostaCorreta": 0,
+      "explicacao": "Os meios de emergência ajudam a controlar o incêndio e a limitar os danos na floresta. Para diminuir o risco, é necessário investir na prevenção.",
       "xp": 10
     }
   ],
@@ -246,11 +265,56 @@
     },
     {
       "id": "S11",
-      "titulo": "",
-      "personagem": "",
+      "titulo": "Preparação dos meios de emergência",
+      "personagem": "Técnico ambiental",
       "mes": 9,
       "ciclo": 3,
       "estacao": "calor",
+      "pergunta": "Já és Estratega! Reforçamos os meios de emergência ou poupamos?",
+      "perguntaAposPlantacao": "As árvores de maio estão a crescer. Reforçamos os meios de emergência?",
+      "opcoes": [
+        { "acaoId": "reforcar", "proximaDecisaoId": "S12" },
+        { "acaoId": "adiar", "nome": "Manter recursos", "proximaDecisaoId": "S12" }
+      ],
+      "perguntas": []
+    },
+    {
+      "id": "S12",
+      "titulo": "Reforço da preparação",
+      "personagem": "Técnico ambiental",
+      "mes": 10,
+      "ciclo": 3,
+      "estacao": "verao",
+      "pergunta": "O mato está a secar. Investimos na prevenção ou na resposta ao fogo?",
+      "opcoes": [
+        { "acaoId": "prevenir", "proximaDecisaoId": "S13" },
+        { "acaoId": "reforcar", "proximaDecisaoId": "S13" },
+        { "acaoId": "naoIntervir", "proximaDecisaoId": "S13" }
+      ],
+      "perguntas": []
+    },
+    {
+      "id": "S13",
+      "titulo": "Última preparação",
+      "personagem": "Técnico ambiental",
+      "mes": 11,
+      "ciclo": 3,
+      "estacao": "verao",
+      "pergunta": "Só há tempo para uma limpeza parcial. Qual é a tua última decisão?",
+      "opcoes": [
+        { "acaoId": "limparParcial", "proximaDecisaoId": "S14" },
+        { "acaoId": "reforcar", "proximaDecisaoId": "S14" },
+        { "acaoId": "adiar", "nome": "Manter recursos", "mensagem": "Terminámos a preparação sem gastar mais dinheiro.", "proximaDecisaoId": "S14" }
+      ],
+      "perguntas": ["Q03"]
+    },
+    {
+      "id": "S14",
+      "titulo": "Incêndio de setembro",
+      "personagem": "",
+      "mes": 12,
+      "ciclo": 3,
+      "estacao": "setembro",
       "pergunta": "",
       "opcoes": [],
       "perguntas": []

@@ -2,6 +2,7 @@
   <IntroducaoJogo v-if="mostrarIntroducao" @comecar="carregarJogo" />
   <div v-else class="jogo" :key="jogo.mesAtual" :class="{
     resumo: confirmada || entrada,
+    'terceiro-ciclo': jogo.cicloAtual === 3,
     'em-pergunta': jogo.perguntaAtual,
     'painel-compacto': !confirmada && jogo.opcoes.length >= 2,
     'quatro-opcoes': jogo.opcoes.length === 4 && !confirmada,
@@ -53,7 +54,7 @@
         <div class="calendario">
           <small>Serra do Vale <span>/</span> Ciclo 0{{ jogo.cicloAtual }}</small>
           <h1 id="mes">{{ jogo.nomeMes }}</h1>
-          <div class="progresso" :aria-label="'Mês ' + jogo.mesAtual + ' de 11'" role="img">
+          <div class="progresso" :aria-label="jogo.mesAtual === 12 ? 'Setembro, 11 decisões concluídas' : 'Mês ' + jogo.mesAtual + ' de 11'" role="img">
             <span v-for="mes in 11" :key="mes" :class="{ ativo: mes <= jogo.mesAtual }"></span>
           </div>
           <button v-if="confirmada" class="alternar" :aria-expanded="mostrarResultado" @click="alternarResultado">
