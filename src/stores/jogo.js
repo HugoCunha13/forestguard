@@ -18,8 +18,8 @@ function pontos(valor) {
 }
 
 function descreverAlteracao(indicador, diferenca) {
-  if (diferenca > 0) return indicador + ' aumentou ' + pontos(diferenca) + '.'
-  if (diferenca < 0) return indicador + ' diminuiu ' + pontos(-diferenca) + '.'
+  if (diferenca > 0) return indicador + ' subiu ' + pontos(diferenca) + '.'
+  if (diferenca < 0) return indicador + ' desceu ' + pontos(-diferenca) + '.'
   return indicador + ' ficou igual.'
 }
 
@@ -83,10 +83,35 @@ export const useJogoStore = defineStore('jogo', {
       )
     },
 
+    resilienciaPendente() {
+      return this.historicoDecisoes.reduce((total, r) =>
+        total + (r.escolha.resilienciaEmSetembro || 0), 0)
+    },
+
+    indiceDanos() {
+      const resistencia = 0.7 * this.resilienciaEcologica / 100
+      const resposta = 0.7 * this.recursosEmergencia / 100
+      return this.riscoIncendio * (1 - resistencia) * (1 - resposta)
+    },
+
+    nivelDanos() {
+      if (this.indiceDanos === 0) return 'sem-danos'
+      if (this.indiceDanos < 5) return 'reduzidos'
+      if (this.indiceDanos < 10) return 'moderados'
+      return 'elevados'
+    },
+
+    temReforcos: (state) => state.recursosEmergencia > 30,
+
     fundoAtual() {
       if (!this.decisaoAtual) return ''
 
+      if (this.decisaoAtual.estacao === 'setembro') return '/fundos/setembro/incendio.webp'
+
       let fundo = this.terreno
+      if (this.escolhaConfirmada && this.escolhaConfirmada.acaoId === 'limparParcial') {
+        fundo = this.terreno === 'limpo' ? 'limpo-parcial' : 'mato-baixo-parcial'
+      }
       const plantouAntes = this.historicoDecisoes.some(r =>
         r.mes < this.mesAtual && r.escolha.acaoId === 'plantar'
       )
@@ -101,7 +126,7 @@ export const useJogoStore = defineStore('jogo', {
       if (this.historicoDecisoes.some(r => r.escolha.acaoId === 'prevenir')) {
         fundo += '-prevencao'
       }
-      if (this.recursosEmergencia > 30)
+      if (this.temReforcos)
         fundo += '-emergencia'
       return `/fundos/${this.decisaoAtual.estacao}/${fundo}.webp`
     }
@@ -143,19 +168,17 @@ export const useJogoStore = defineStore('jogo', {
         mensagem += ' ' + descreverAlteracao('O risco de incêndio', novoRisco - this.riscoIncendio)
       }
       if (escolha.emergencia) {
-        mensagem += ' ' + descreverAlteracao('A capacidade de resposta', novaEmergencia - this.recursosEmergencia)
+        mensagem += ' ' + descreverAlteracao('A nossa capacidade de resposta', novaEmergencia - this.recursosEmergencia)
       }
       const escolhaRegistada = { ...escolha, mensagem }
       if (escolha.resilienciaEmSetembro) {
-        const pendentes = this.historicoDecisoes.reduce((total, r) =>
-          total + (r.escolha.resilienciaEmSetembro || 0), 0)
-        const margem = Math.max(0, 100 - this.resilienciaEcologica - pendentes)
+        const margem = Math.max(0, 100 - this.resilienciaEcologica - this.resilienciaPendente)
         const ganho = Math.min(escolha.resilienciaEmSetembro, margem)
         escolhaRegistada.resilienciaEmSetembro = ganho
         if (ganho > 0) {
           escolhaRegistada.mensagem += ' Em setembro, a resiliência vai aumentar ' + pontos(ganho) + '.'
         } else {
-          escolhaRegistada.mensagem = 'Plantámos mais árvores. As plantações anteriores já garantem a resiliência máxima em setembro.'
+          escolhaRegistada.mensagem = 'Já plantámos mais umas árvores! Em setembro, a resiliência chega aos 100 pontos.'
         }
       }
 
@@ -200,6 +223,9 @@ export const useJogoStore = defineStore('jogo', {
       if (!seguinte || (this.perguntaAtual && !this.respostaAtual)) return
 
       this.riscoIncendio = riscoAoEntrar(seguinte.mes, this.riscoIncendio)
+      if (seguinte.mes === 12) {
+        this.resilienciaEcologica = Math.min(100, this.resilienciaEcologica + this.resilienciaPendente)
+      }
       this.decisaoAtual = seguinte
       this.mesAtual = seguinte.mes
       this.cicloAtual = seguinte.ciclo

@@ -1,7 +1,8 @@
 <template>
   <IntroducaoJogo v-if="mostrarIntroducao" @comecar="carregarJogo" />
   <div v-else class="jogo" :key="jogo.mesAtual" :class="{
-    resumo: confirmada || entrada,
+    resumo: confirmada || setembro,
+    'terceiro-ciclo': jogo.cicloAtual === 3,
     'em-pergunta': jogo.perguntaAtual,
     'painel-compacto': !confirmada && jogo.opcoes.length >= 2,
     'quatro-opcoes': jogo.opcoes.length === 4 && !confirmada,
@@ -46,30 +47,34 @@
     <p v-else-if="!decisao" role="status">A carregar as decisões…</p>
     <main v-else>
       <section class="paisagem" :class="{
-        confirmado: confirmada && mostrarResultado
+        setembro: setembro,
+        confirmado: (confirmada || setembro) && mostrarResultado
       }" aria-labelledby="mes">
-        <img class="fundo" :src="jogo.fundoAtual" alt="Floresta da Serra do Vale" />
+        <img class="fundo" :src="imagemFundo" :alt="descricaoFundo" />
 
         <div class="calendario">
           <small>Serra do Vale <span>/</span> Ciclo 0{{ jogo.cicloAtual }}</small>
           <h1 id="mes">{{ jogo.nomeMes }}</h1>
-          <div class="progresso" :aria-label="'Mês ' + jogo.mesAtual + ' de 11'" role="img">
+          <div class="progresso" :aria-label="jogo.mesAtual === 12 ? 'Setembro, 11 decisões concluídas' : 'Mês ' + jogo.mesAtual + ' de 11'" role="img">
             <span v-for="mes in 11" :key="mes" :class="{ ativo: mes <= jogo.mesAtual }"></span>
           </div>
-          <button v-if="confirmada" class="alternar" :aria-expanded="mostrarResultado" @click="alternarResultado">
+          <button v-if="confirmada || setembro" class="alternar" :aria-expanded="mostrarResultado" @click="alternarResultado">
             {{ textoAlternar }}
           </button>
         </div>
 
-        <template v-if="!entrada && (!confirmada || mostrarResultado)">
-          <img class="tecnico" src="/personagens/tecnico.webp" alt="" />
+        <template v-if="mostrarResultado">
+          <img class="tecnico" :src="imagemPersonagem" alt="" />
           <div class="balao">
-            <img v-if="!confirmada" src="/personagens/balao.webp" alt="" />
-            <strong>
+            <img v-if="!confirmada && !setembro" src="/personagens/balao.webp" alt="" />
+            <strong :class="{ 'etiqueta-compacta': decisao.mes === 2 && fala === decisao.perguntaAposPlantacao }">
               <svg viewBox="0 0 24 24" fill="#ff914c" aria-hidden="true"><path d="M2 22v-3h3v-4H3v-5h3V7h5V5h6V3h5v9h-2v4h-3v2h-7v-2h2v-3h3v-3h2V8h-3v2h-3v2H9v2H7v5H5v3Z" /></svg>
-              {{ decisao.personagem }}
+              {{ desfecho ? 'Habitante da região' : decisao.personagem }}
             </strong>
-            <small v-if="emPergunta" class="estado-decisao">Fim do ciclo 0{{ jogo.cicloAtual }}</small>
+            <small v-if="setembro" class="estado-decisao" :class="desfecho ? jogo.nivelDanos : 'incendio'">
+              {{ desfecho ? desfecho.titulo : 'Incêndio em curso' }}
+            </small>
+            <small v-else-if="emPergunta" class="estado-decisao">Fim do ciclo 0{{ jogo.cicloAtual }}</small>
             <small v-else-if="confirmada" class="estado-decisao">
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <circle cx="10" cy="10" r="10" fill="currentColor" />
@@ -77,11 +82,14 @@
               </svg>
               Decisão confirmada
             </small>
-            <div v-if="emPergunta" class="resultado pergunta-ciclo">
+            <div v-if="setembro" class="resultado" role="status">
+              <p>{{ fala }}</p>
+            </div>
+            <div v-else-if="emPergunta" class="resultado pergunta-ciclo">
               <template v-if="jogo.respostaAtual">
-                <h2 v-if="jogo.respostaAtual.correta" role="status">Acertaste! Ganhaste {{ jogo.perguntaAtual.xp }} XP.</h2>
+                <h2 v-if="jogo.respostaAtual.correta" role="status">É isso mesmo! Ganhaste {{ jogo.perguntaAtual.xp }} XP.</h2>
                 <h2 v-else role="status">
-                  A resposta certa é {{ letras[jogo.perguntaAtual.respostaCorreta] }} — {{ jogo.perguntaAtual.opcoes[jogo.perguntaAtual.respostaCorreta] }}.
+                  Era a opção {{ letras[jogo.perguntaAtual.respostaCorreta] }} — {{ jogo.perguntaAtual.opcoes[jogo.perguntaAtual.respostaCorreta] }}.
                 </h2>
                 <p>{{ jogo.perguntaAtual.explicacao }}</p>
               </template>
@@ -130,13 +138,13 @@
                 </div>
               </dl>
               <div v-if="jogo.perguntaAtual" class="convite-pergunta">
-                <h2>Chegámos ao fim do {{ jogo.cicloAtual }}.º ciclo!</h2>
-                Tenho uma pergunta para ver se percebeste como as tuas escolhas afetam a floresta.
+                <h2>E assim fechamos o {{ jogo.cicloAtual }}.º ciclo!</h2>
+                Deixa-me fazer-te uma pergunta sobre as escolhas que fizemos.
               </div>
             </div>
             <h2 v-else aria-live="polite">{{ fala }}</h2>
 
-            <button v-if="confirmada && jogo.proximaDecisao" class="confirmar avancar"
+            <button v-if="setembro || (confirmada && jogo.proximaDecisao)" class="confirmar avancar"
               :disabled="emPergunta && !jogo.respostaAtual && indiceResposta === null" @click="continuar">
               {{ textoAvancar }}
               <svg viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -147,7 +155,7 @@
         </template>
       </section>
 
-      <section v-if="!entrada && !confirmada" class="decisao" aria-label="Escolhe uma ação">
+      <section v-if="!setembro && !confirmada" class="decisao" aria-label="Escolhe uma ação">
         <div class="opcoes">
           <button v-for="(opcao, indice) in jogo.opcoes" :key="opcao.acaoId" :aria-pressed="escolha !== null && escolha.acaoId === opcao.acaoId" :disabled="opcao.custo > jogo.orcamento" @click="escolha = opcao">
             <b>{{ letras[indice] }}</b>
@@ -182,6 +190,7 @@ export default {
       mostrarIntroducao: !jogo.decisaoAtual,
       escolha: null,
       mostrarResultado: true,
+      desfecho: null,
       mostrarPergunta: false,
       indiceResposta: null,
       letras: ['A', 'B', 'C', 'D'],
@@ -204,19 +213,38 @@ export default {
 
     textoAlternar() {
       if (this.mostrarResultado) return 'Ver floresta'
+      if (this.setembro) return 'Voltar à conversa'
       if (this.mostrarPergunta && !this.jogo.respostaAtual) return 'Voltar à pergunta'
       return 'Ver resultado'
     },
 
     textoAvancar() {
+      if (this.setembro) return this.desfecho ? 'Terminar conversa' : 'Ver o que aconteceu'
       if (this.jogo.perguntaAtual && !this.jogo.respostaAtual) {
         return this.mostrarPergunta ? 'Confirmar resposta' : 'Responder à pergunta'
       }
       return 'Avançar para ' + this.jogo.proximoMes.toLowerCase()
     },
 
-    entrada() {
-      return this.decisao && !this.jogo.opcoes.length
+    setembro() {
+      return this.jogo.mesAtual === 12
+    },
+
+    imagemFundo() {
+      if (this.desfecho) return '/fundos/setembro/' + this.jogo.nivelDanos + '.webp'
+      return this.jogo.fundoAtual
+    },
+
+    descricaoFundo() {
+      if (!this.setembro) return 'Floresta da Serra do Vale'
+      return this.desfecho ? this.desfecho.titulo : this.decisao.titulo
+    },
+
+    imagemPersonagem() {
+      if (!this.setembro) return '/personagens/tecnico.webp'
+      if (!this.desfecho) return '/personagens/bombeiro.webp'
+      if (this.jogo.nivelDanos === 'elevados') return '/personagens/habitante-triste.webp'
+      return '/personagens/habitante.webp'
     },
 
     plantacaoConfirmada() {
@@ -225,6 +253,10 @@ export default {
     },
 
     fala() {
+      if (this.desfecho) return this.desfecho.mensagem
+      if (this.setembro) {
+        return this.jogo.temReforcos ? this.decisao.comReforcos : this.decisao.pergunta
+      }
       if (this.plantacaoConfirmada && this.confirmada.resilienciaEmSetembro) {
         return this.plantacaoConfirmada.mensagem
       }
@@ -264,6 +296,11 @@ export default {
 
     continuar() {
       if (!this.mostrarResultado) return
+      if (this.setembro) {
+        if (this.desfecho) this.mostrarResultado = false
+        else this.desfecho = this.decisao.desfechos[this.jogo.nivelDanos]
+        return
+      }
       if (this.jogo.perguntaAtual && !this.jogo.respostaAtual) {
         if (this.mostrarPergunta) this.jogo.registarResposta(this.indiceResposta)
         else this.mostrarPergunta = true

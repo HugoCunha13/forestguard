@@ -18,27 +18,27 @@
       "custo": 250,
       "risco": -15,
       "terreno": "limpo",
-      "mensagem": "Limpámos o mato."
+      "mensagem": "Pronto, o terreno já está limpo."
     },
     {
       "id": "plantar",
       "nome": "Plantar espécies autóctones",
       "custo": 400,
       "resilienciaEmSetembro": 20,
-      "mensagem": "Plantámos espécies autóctones. À medida que crescerem, vão tornar a floresta mais resistente."
+      "mensagem": "Já plantámos as árvores! À medida que crescerem, a floresta vai ficar mais resistente."
     },
     {
       "id": "reforcar",
       "nome": "Reforçar os meios de emergência",
       "custo": 300,
       "emergencia": 30,
-      "mensagem": "Reforçámos os meios de emergência."
+      "mensagem": "Já temos reforços para combater o fogo."
     },
     {
       "id": "adiar",
       "nome": "Adiar investimento",
       "custo": 0,
-      "mensagem": "Mantivemos o orçamento para os próximos meses."
+      "mensagem": "Guardámos o dinheiro para mais tarde."
     },
     {
       "id": "poupar",
@@ -46,7 +46,7 @@
       "custo": 0,
       "risco": 5,
       "crescimentoMato": 1,
-      "mensagem": "Poupámos dinheiro, mas o mato cresceu."
+      "mensagem": "Poupámos, mas olha como o mato cresceu!"
     },
     {
       "id": "prevenir",
@@ -54,7 +54,7 @@
       "custo": 350,
       "risco": -25,
       "terreno": "limpo",
-      "mensagem": "Retirámos a vegetação seca junto ao caminho."
+      "mensagem": "Já tirámos as ervas secas da beira do caminho."
     },
     {
       "id": "naoIntervir",
@@ -62,32 +62,51 @@
       "custo": 0,
       "risco": 15,
       "crescimentoMato": 2,
-      "mensagem": "Sem intervenção, o mato seco acumulou-se."
+      "mensagem": "O mato seco foi-se acumulando enquanto esperávamos."
+    },
+    {
+      "id": "limparParcial",
+      "nome": "Limpar parte do terreno",
+      "custo": 250,
+      "risco": -5,
+      "mensagem": "Ainda conseguimos limpar uma parte do terreno."
     }
   ],
   "perguntas": [
     {
       "id": "Q01",
-      "texto": "Qual destas ações reduz de imediato o risco de incêndio?",
+      "texto": "Se quisermos baixar já o risco de incêndio, o que fazemos?",
       "opcoes": [
         "Reforçar os meios de emergência",
         "Limpar os terrenos",
         "Plantar espécies autóctones"
       ],
       "respostaCorreta": 1,
-      "explicacao": "Ao limpar os terrenos, retiramos o mato que pode arder. Os meios de emergência ajudam a limitar os danos. A plantação só melhora a resiliência mais tarde.",
+      "explicacao": "Quando limpamos o terreno, fica menos mato para arder. Os reforços ajudam a combater o fogo e as árvores levam tempo a crescer.",
       "xp": 10
     },
     {
       "id": "Q02",
-      "texto": "Porque é que plantar espécies autóctones não melhora imediatamente a resiliência da floresta?",
+      "texto": "Quando plantamos árvores autóctones, porque é que a resiliência não sobe logo?",
       "opcoes": [
-        "Porque é necessário limpar o terreno primeiro.",
-        "Porque as árvores precisam de tempo para crescer.",
-        "Porque é necessário reforçar os meios de emergência."
+        "Porque temos de limpar o terreno primeiro",
+        "Porque as árvores precisam de tempo para crescer",
+        "Porque precisamos de reforçar os meios de emergência"
       ],
       "respostaCorreta": 1,
-      "explicacao": "As árvores precisam de tempo para crescer e fortalecer a floresta. No jogo, esse benefício traduz-se num aumento de até 20 pontos de resiliência em setembro.",
+      "explicacao": "As árvores precisam de tempo para crescer. Em setembro, cada plantação pode dar à floresta até 20 pontos de resiliência.",
+      "xp": 10
+    },
+    {
+      "id": "Q03",
+      "texto": "Se o risco não baixa, para que serve reforçar os meios de emergência?",
+      "opcoes": [
+        "Permitem combater o incêndio e reduzir os danos",
+        "Impedem o crescimento da vegetação seca",
+        "Aumentam a resistência das árvores ao fogo"
+      ],
+      "respostaCorreta": 0,
+      "explicacao": "Pensa no que acontece se o fogo começar. Com mais meios, conseguimos combatê-lo melhor e limitar os danos.",
       "xp": 10
     }
   ],
@@ -99,7 +118,7 @@
       "mes": 1,
       "ciclo": 1,
       "estacao": "outono",
-      "pergunta": "É outubro. Onde pretendes investir para preparar a floresta?",
+      "pergunta": "Olá! Sou o técnico ambiental. Por onde queres começar?",
       "opcoes": [
         { "acaoId": "limpar", "custo": 350, "risco": -20 },
         { "acaoId": "plantar" },
@@ -115,8 +134,8 @@
       "mes": 2,
       "ciclo": 1,
       "estacao": "outono",
-      "pergunta": "Temos poucos meios para combater incêndios. O que fazemos?",
-      "perguntaAposPlantacao": "As árvores já crescem. Faltam meios de emergência. O que fazemos?",
+      "pergunta": "Temos poucos meios para combater o fogo. Que sugeres?",
+      "perguntaAposPlantacao": "As árvores já crescem! Temos poucos meios. Que sugeres?",
       "opcoes": [
         { "acaoId": "reforcar", "proximaDecisaoId": "S04" },
         { "acaoId": "plantar", "proximaDecisaoId": "S04" },
@@ -131,7 +150,7 @@
       "mes": 2,
       "ciclo": 1,
       "estacao": "outono",
-      "pergunta": "Já reforçámos os meios de emergência. Qual é o próximo passo?",
+      "pergunta": "Já temos reforços. E agora, por onde seguimos?",
       "opcoes": [
         { "acaoId": "limpar", "proximaDecisaoId": "S04" },
         { "acaoId": "plantar", "proximaDecisaoId": "S04" },
@@ -146,8 +165,8 @@
       "mes": 3,
       "ciclo": 1,
       "estacao": "inverno",
-      "pergunta": "A floresta ainda recupera do verão. Plantamos já ou esperamos?",
-      "perguntaAposPlantacao": "As árvores estão a crescer. Plantamos mais ou esperamos?",
+      "pergunta": "O verão deixou marcas na serra. Plantamos já ou esperamos?",
+      "perguntaAposPlantacao": "As árvores estão a crescer bem. Plantamos mais algumas?",
       "opcoes": [
         { "acaoId": "plantar", "proximaDecisaoId": "S05" },
         { "acaoId": "adiar", "nome": "Adiar recuperação", "proximaDecisaoId": "S05" }
@@ -161,8 +180,8 @@
       "mes": 4,
       "ciclo": 1,
       "estacao": "inverno",
-      "pergunta": "É janeiro. Limpamos o mato, plantamos ou poupamos?",
-      "perguntaAposPlantacao": "As árvores estão a crescer. O que fazemos em janeiro?",
+      "pergunta": "Ano novo, mãos à obra! Por onde começamos?",
+      "perguntaAposPlantacao": "Já viste como as árvores cresceram? E agora, que fazemos?",
       "opcoes": [
         { "acaoId": "limpar", "proximaDecisaoId": "S06" },
         { "acaoId": "plantar", "proximaDecisaoId": "S06" },
@@ -177,8 +196,8 @@
       "mes": 5,
       "ciclo": 2,
       "estacao": "inverno",
-      "pergunta": "Já és Gestor! Reforçamos os meios de emergência ou guardamos o dinheiro?",
-      "perguntaAposPlantacao": "Já és Gestor! As árvores estão a crescer. Como vais gerir o orçamento?",
+      "pergunta": "Já és Gestor! Chamamos reforços ou guardamos o dinheiro?",
+      "perguntaAposPlantacao": "Já és Gestor! As árvores crescem. O que tens em mente?",
       "opcoes": [
         { "acaoId": "reforcar", "proximaDecisaoId": "S07" },
         { "acaoId": "adiar", "nome": "Guardar orçamento", "proximaDecisaoId": "S07" }
@@ -192,7 +211,7 @@
       "mes": 6,
       "ciclo": 2,
       "estacao": "primavera",
-      "pergunta": "Chegou a primavera. Plantamos árvores ou guardamos o dinheiro?",
+      "pergunta": "Aí está a primavera! Que tal plantarmos umas árvores?",
       "opcoes": [
         { "acaoId": "plantar", "proximaDecisaoId": "S08" },
         { "acaoId": "adiar", "proximaDecisaoId": "S08" }
@@ -206,8 +225,8 @@
       "mes": 7,
       "ciclo": 2,
       "estacao": "primavera",
-      "pergunta": "O calor aproxima-se. Limpamos o mato ou poupamos?",
-      "perguntaAposPlantacao": "As árvores de março estão a crescer. Limpamos o mato antes do calor?",
+      "pergunta": "O calor vem aí. Queres limpar o mato antes que seque?",
+      "perguntaAposPlantacao": "As árvores de março já crescem! E se limpássemos o mato?",
       "opcoes": [
         { "acaoId": "limpar" },
         { "acaoId": "poupar" }
@@ -221,7 +240,7 @@
       "mes": 8,
       "ciclo": 2,
       "estacao": "calor",
-      "pergunta": "Alerta! Com o calor, o risco subiu 5 pontos. Como vamos agir?",
+      "pergunta": "Atenção, o risco subiu 5 pontos com o calor! Que fazemos?",
       "opcoes": [
         { "acaoId": "prevenir", "proximaDecisaoId": "S11" },
         { "acaoId": "reforcar", "proximaDecisaoId": "S11" },
@@ -236,7 +255,7 @@
       "mes": 8,
       "ciclo": 2,
       "estacao": "calor",
-      "pergunta": "O calor fez o risco subir 5 pontos. Como preparamos o verão?",
+      "pergunta": "Com este calor, o risco subiu 5 pontos. Como nos preparamos?",
       "opcoes": [
         { "acaoId": "reforcar", "proximaDecisaoId": "S11" },
         { "acaoId": "plantar", "proximaDecisaoId": "S11" },
@@ -246,12 +265,76 @@
     },
     {
       "id": "S11",
-      "titulo": "",
-      "personagem": "",
+      "titulo": "Preparação dos meios de emergência",
+      "personagem": "Técnico ambiental",
       "mes": 9,
       "ciclo": 3,
       "estacao": "calor",
-      "pergunta": "",
+      "pergunta": "Já és Estratega! Reforçamos os meios ou poupamos?",
+      "perguntaAposPlantacao": "As árvores de maio já crescem! E se chamássemos reforços?",
+      "opcoes": [
+        { "acaoId": "reforcar", "proximaDecisaoId": "S12" },
+        { "acaoId": "adiar", "nome": "Manter recursos", "proximaDecisaoId": "S12" }
+      ],
+      "perguntas": []
+    },
+    {
+      "id": "S12",
+      "titulo": "Reforço da preparação",
+      "personagem": "Técnico ambiental",
+      "mes": 10,
+      "ciclo": 3,
+      "estacao": "verao",
+      "pergunta": "O mato está a secar. Onde faz mais falta investir?",
+      "opcoes": [
+        { "acaoId": "prevenir", "proximaDecisaoId": "S13" },
+        { "acaoId": "reforcar", "proximaDecisaoId": "S13" },
+        { "acaoId": "naoIntervir", "proximaDecisaoId": "S13" }
+      ],
+      "perguntas": []
+    },
+    {
+      "id": "S13",
+      "titulo": "Última preparação",
+      "personagem": "Técnico ambiental",
+      "mes": 11,
+      "ciclo": 3,
+      "estacao": "verao",
+      "pergunta": "Última decisão! Só dá para limpar parte do terreno. E agora?",
+      "opcoes": [
+        { "acaoId": "limparParcial", "proximaDecisaoId": "S14" },
+        { "acaoId": "reforcar", "proximaDecisaoId": "S14" },
+        { "acaoId": "adiar", "nome": "Manter recursos", "mensagem": "Este mês, deixámos o dinheiro de lado.", "proximaDecisaoId": "S14" }
+      ],
+      "perguntas": ["Q03"]
+    },
+    {
+      "id": "S14",
+      "titulo": "Incêndio de setembro",
+      "personagem": "Bombeiro",
+      "mes": 12,
+      "ciclo": 3,
+      "estacao": "setembro",
+      "pergunta": "Temos um incêndio na serra! A minha equipa já está no terreno. Vamos tentar impedir que o fogo chegue às casas.",
+      "comReforcos": "Temos um incêndio na serra! Os reforços que pediste já chegaram. Uma equipa vai defender as casas enquanto a outra combate as chamas.",
+      "desfechos": {
+        "sem-danos": {
+          "titulo": "Sem danos",
+          "mensagem": "Quando vi o fumo, só pensei na minha casa. Voltei agora da serra e está tudo como antes. Ainda bem que preparaste a floresta a tempo!"
+        },
+        "reduzidos": {
+          "titulo": "Danos reduzidos",
+          "mensagem": "Que alívio! O fogo ficou longe da minha casa e quase toda a floresta escapou. Obrigada por teres cuidado da nossa serra."
+        },
+        "moderados": {
+          "titulo": "Danos moderados",
+          "mensagem": "O fogo queimou parte do meu terreno, mas a casa ficou de pé. Graças ao que fizeste, hoje já podemos voltar para casa."
+        },
+        "elevados": {
+          "titulo": "Danos elevados",
+          "mensagem": "Conseguimos sair a tempo, mas perdemos a casa. Cresci ali. Nunca pensei que um dia ia voltar e encontrar só cinzas."
+        }
+      },
       "opcoes": [],
       "perguntas": []
     }
