@@ -387,6 +387,18 @@
   text-transform: uppercase;
 }
 
+.jogo .estado-decisao.incendio, .jogo .estado-decisao.elevados {
+  color: #8b301c;
+  background: #ffe2cc;
+  border-color: #e8ab85;
+}
+
+.jogo .estado-decisao.moderados {
+  color: #78470e;
+  background: #ffedc5;
+  border-color: #eac37f;
+}
+
 .jogo .estado-decisao svg {
   width: 1.24em;
   margin-right: 0.45em;
@@ -839,6 +851,15 @@
 
   .jogo .confirmado .tecnico {
     right: -5vw;
+  }
+
+  .jogo .setembro .tecnico {
+    right: -2vw;
+  }
+
+  .jogo .setembro .balao {
+    width: 43vw;
+    margin-right: 19vw;
   }
 }
 

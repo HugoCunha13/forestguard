@@ -311,11 +311,30 @@
     {
       "id": "S14",
       "titulo": "Incêndio de setembro",
-      "personagem": "",
+      "personagem": "Bombeiro",
       "mes": 12,
       "ciclo": 3,
       "estacao": "setembro",
-      "pergunta": "",
+      "pergunta": "Temos um incêndio na serra! A minha equipa já está no terreno. Vamos tentar impedir que o fogo chegue às casas.",
+      "comReforcos": "Temos um incêndio na serra! Os reforços que pediste já chegaram. Uma equipa vai defender as casas enquanto a outra combate as chamas.",
+      "desfechos": {
+        "sem-danos": {
+          "titulo": "Sem danos",
+          "mensagem": "Quando vi o fumo, só pensei na minha casa. Voltei agora da serra e está tudo como antes. Ainda bem que preparaste a floresta a tempo!"
+        },
+        "reduzidos": {
+          "titulo": "Danos reduzidos",
+          "mensagem": "Que alívio! O fogo ficou longe da minha casa e quase toda a floresta escapou. Obrigada por teres cuidado da nossa serra."
+        },
+        "moderados": {
+          "titulo": "Danos moderados",
+          "mensagem": "O fogo queimou parte do meu terreno, mas a casa ficou de pé. Graças ao que fizeste, hoje já podemos voltar para casa."
+        },
+        "elevados": {
+          "titulo": "Danos elevados",
+          "mensagem": "Conseguimos sair a tempo, mas perdemos a casa. Cresci ali. Nunca pensei que um dia ia voltar e encontrar só cinzas."
+        }
+      },
       "opcoes": [],
       "perguntas": []
     }

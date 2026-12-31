@@ -88,6 +88,21 @@ export const useJogoStore = defineStore('jogo', {
         total + (r.escolha.resilienciaEmSetembro || 0), 0)
     },
 
+    indiceDanos() {
+      const resistencia = 0.7 * this.resilienciaEcologica / 100
+      const resposta = 0.7 * this.recursosEmergencia / 100
+      return this.riscoIncendio * (1 - resistencia) * (1 - resposta)
+    },
+
+    nivelDanos() {
+      if (this.indiceDanos === 0) return 'sem-danos'
+      if (this.indiceDanos < 5) return 'reduzidos'
+      if (this.indiceDanos < 10) return 'moderados'
+      return 'elevados'
+    },
+
+    temReforcos: (state) => state.recursosEmergencia > 30,
+
     fundoAtual() {
       if (!this.decisaoAtual) return ''
 
@@ -111,7 +126,7 @@ export const useJogoStore = defineStore('jogo', {
       if (this.historicoDecisoes.some(r => r.escolha.acaoId === 'prevenir')) {
         fundo += '-prevencao'
       }
-      if (this.recursosEmergencia > 30)
+      if (this.temReforcos)
         fundo += '-emergencia'
       return `/fundos/${this.decisaoAtual.estacao}/${fundo}.webp`
     }
